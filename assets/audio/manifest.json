@@ -1,0 +1,872 @@
+{
+ "en": {
+  "c_blue": {
+   "hash": "4c9a82ce72ca2519f38d0af0abbb4cecb9fceca9",
+   "source": "tts",
+   "text": "blue",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "c_red": {
+   "hash": "78988010b890ce6f4d2136481f392787ec6d6106",
+   "source": "tts",
+   "text": "red",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "c_yellow": {
+   "hash": "96de5543d183d7de52ac5fa21c46fc811f673f89",
+   "source": "tts",
+   "text": "yellow",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "celebrate": {
+   "hash": "eae49c20fc179bb5100e1ed9ae437583e3084282",
+   "source": "tts",
+   "text": "Hooray! Well done!",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "invite": {
+   "hash": "30b1aa65969dec94bcda16e7b54acadacc1d5c5b",
+   "source": "tts",
+   "text": "Tap the screen!",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "n_1": {
+   "hash": "fe05bcdcdc4928012781a5f1a2a77cbb5398e106",
+   "source": "tts",
+   "text": "one",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "n_2": {
+   "hash": "ad782ecdac770fc6eb9a62e44f90873fb97fb26b",
+   "source": "tts",
+   "text": "two",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "n_3": {
+   "hash": "b802f384302cb24fbab0a44997e820bf2e8507bb",
+   "source": "tts",
+   "text": "three",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "ns_1_circle": {
+   "hash": "758ef22382e5f450011e9a0d43054a15044f270f",
+   "source": "tts",
+   "text": "one circle",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "ns_1_square": {
+   "hash": "d4bbe5c61e389804641de58d48681d5e06c9bc68",
+   "source": "tts",
+   "text": "one square",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "ns_1_triangle": {
+   "hash": "f61d49f57eade4d46adf5b29cc9074f6e379f645",
+   "source": "tts",
+   "text": "one triangle",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "ns_2_circle": {
+   "hash": "0882c1baec66b1ac21a19545c803b38e784b7e3b",
+   "source": "tts",
+   "text": "two circles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "ns_2_square": {
+   "hash": "80b31765bd3bbbf2f83acaf6edc255da2454b056",
+   "source": "tts",
+   "text": "two squares",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "ns_2_triangle": {
+   "hash": "7cf7e24406737c1dc5cd5c1a00aed637d0d764b9",
+   "source": "tts",
+   "text": "two triangles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "ns_3_circle": {
+   "hash": "3b4efc5e5db8fb201fcb5727d8d02968c33b887b",
+   "source": "tts",
+   "text": "three circles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "ns_3_square": {
+   "hash": "c21b6b43109214faac27a3cc763e95780a350bd3",
+   "source": "tts",
+   "text": "three squares",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "ns_3_triangle": {
+   "hash": "dcc00d3170e0eabbde60768b4a2926871b6665f6",
+   "source": "tts",
+   "text": "three triangles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_1_circle_blue": {
+   "hash": "0d172e7385cc623dc43e7b5a5b86c6279241a461",
+   "source": "tts",
+   "text": "one blue circle",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_1_circle_red": {
+   "hash": "5f54e5e8829ca3de7ccbd31272c72f6e9481f37f",
+   "source": "tts",
+   "text": "one red circle",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_1_circle_yellow": {
+   "hash": "5aec16306efde571cfa4e8c93e1de3ada4412c31",
+   "source": "tts",
+   "text": "one yellow circle",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_1_square_blue": {
+   "hash": "002d312d7faa5c88f68cda1f3cd521f29c3560b4",
+   "source": "tts",
+   "text": "one blue square",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_1_square_red": {
+   "hash": "82e68d67cbfbb8e967a8bee8a747560a72f6e9ac",
+   "source": "tts",
+   "text": "one red square",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_1_square_yellow": {
+   "hash": "49ac5194fa44a2a5c0827746a9ebdd93281d5554",
+   "source": "tts",
+   "text": "one yellow square",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_1_triangle_blue": {
+   "hash": "aea89f5326e8054fb81158d00387ebe0aa6872f0",
+   "source": "tts",
+   "text": "one blue triangle",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_1_triangle_red": {
+   "hash": "067fdbcfb8f738715768ab77504803cb0c217fc1",
+   "source": "tts",
+   "text": "one red triangle",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_1_triangle_yellow": {
+   "hash": "a4106343e9c217c8b552af149a524c7808b78fd7",
+   "source": "tts",
+   "text": "one yellow triangle",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_2_circle_blue": {
+   "hash": "f8aea8ef68c7afcffdb2edf414cb715a1143e401",
+   "source": "tts",
+   "text": "two blue circles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_2_circle_red": {
+   "hash": "4cfe57268240fb8d575238dfc50da5095fb0a45b",
+   "source": "tts",
+   "text": "two red circles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_2_circle_yellow": {
+   "hash": "75f915a89e1c00bf68bef2d58960f433fb3e501f",
+   "source": "tts",
+   "text": "two yellow circles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_2_square_blue": {
+   "hash": "94df32a21ef17cafc4ae7bf1e11d1579cb967faa",
+   "source": "tts",
+   "text": "two blue squares",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_2_square_red": {
+   "hash": "7e2965ff4762ce1f0c02efa265c66b11335d546b",
+   "source": "tts",
+   "text": "two red squares",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_2_square_yellow": {
+   "hash": "c46b829d85034a71bf60c62b76eeea8beda95f9f",
+   "source": "tts",
+   "text": "two yellow squares",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_2_triangle_blue": {
+   "hash": "c5192ac1d1e5805ba9c421be565efdbed2151180",
+   "source": "tts",
+   "text": "two blue triangles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_2_triangle_red": {
+   "hash": "bce861d285940309b74657667ec2aecf72f52baa",
+   "source": "tts",
+   "text": "two red triangles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_2_triangle_yellow": {
+   "hash": "53784dcd3a9cec47452d7d71f310ee86949e2633",
+   "source": "tts",
+   "text": "two yellow triangles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_3_circle_blue": {
+   "hash": "cd9ab29d1caa64eed3b60ac09fe75894d49cab4b",
+   "source": "tts",
+   "text": "three blue circles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_3_circle_red": {
+   "hash": "7ba40ba17f077a4970c2d441c18f78035df4bd6a",
+   "source": "tts",
+   "text": "three red circles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_3_circle_yellow": {
+   "hash": "5a675b288a7001040784ad7febd4957e227c83e0",
+   "source": "tts",
+   "text": "three yellow circles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_3_square_blue": {
+   "hash": "ed2c782bf3a95651bd2317c33d884fe27fa34acb",
+   "source": "tts",
+   "text": "three blue squares",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_3_square_red": {
+   "hash": "f712715544618ce9c2f5fbf82462a855b3f2009b",
+   "source": "tts",
+   "text": "three red squares",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_3_square_yellow": {
+   "hash": "f983323ba02ea59b3e9002f9e2d8a5cabd3583b6",
+   "source": "tts",
+   "text": "three yellow squares",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_3_triangle_blue": {
+   "hash": "3671b610b4708b36c29289089b4682487980767a",
+   "source": "tts",
+   "text": "three blue triangles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_3_triangle_red": {
+   "hash": "9b2ed47aab3fb601596d70f379e2c664e9639782",
+   "source": "tts",
+   "text": "three red triangles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "nsc_3_triangle_yellow": {
+   "hash": "55018af4eff7821cb6b3f6cadad95160f2bc9aa7",
+   "source": "tts",
+   "text": "three yellow triangles",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "reprompt": {
+   "hash": "ca48039bbd96a61d60f167d366c2088a14b30fe6",
+   "source": "tts",
+   "text": "Tap anywhere!",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "s_circle": {
+   "hash": "00b7b8118efde44c546b69243ec15b21cd64c9d9",
+   "source": "tts",
+   "text": "circle",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "s_square": {
+   "hash": "bfed89e80ea0c1c69ea35d3920d226aeebdded33",
+   "source": "tts",
+   "text": "square",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "s_triangle": {
+   "hash": "b7d045ced8a819cb3948f0c45fd115c5da797342",
+   "source": "tts",
+   "text": "triangle",
+   "voice": "kokoro-82m/af_heart"
+  }
+ },
+ "ja": {
+  "c_blue": {
+   "hash": "2ecb71d9dc915a23ef84ae7bfb5261afd1a7b0eb",
+   "source": "tts",
+   "text": "あお",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "c_red": {
+   "hash": "40df09fa674ca4b561638934cf1f2b4ad44982d2",
+   "source": "tts",
+   "text": "あか",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "c_yellow": {
+   "hash": "f58b6102120cadd7fc67b7e514ad083efb9e8eee",
+   "source": "tts",
+   "text": "きいろ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "celebrate": {
+   "hash": "4de38996c99ff4c4de67548773c07d0fd03ef89a",
+   "source": "tts",
+   "text": "やったね！ よく できました！",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "invite": {
+   "hash": "15c6e8696e21eaa71047982c295b4601389d9ea8",
+   "source": "tts",
+   "text": "がめんを タッチしてね！",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "n_1": {
+   "hash": "e0ef1ee214c0beeb6756e031db65fe22a6df7422",
+   "source": "tts",
+   "text": "いち",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "n_2": {
+   "hash": "de3d1ecc94b26d28bd45867befbe1829eca34dbc",
+   "source": "tts",
+   "text": "に",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "n_3": {
+   "hash": "0d0fd2531ac75ba502f936b6034e2e3c28620653",
+   "source": "tts",
+   "text": "さん",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "ns_1_circle": {
+   "hash": "23f66aaddc9af0bc03185ef1e3693391b161b8c9",
+   "source": "tts",
+   "text": "まる ひとつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "ns_1_square": {
+   "hash": "6aba564da2005dae51d556e73e6a8d9e8026366a",
+   "source": "tts",
+   "text": "しかく ひとつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "ns_1_triangle": {
+   "hash": "8470a368fbf2bd3f4518f1846c10332297d88108",
+   "source": "tts",
+   "text": "さんかく ひとつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "ns_2_circle": {
+   "hash": "e20e9656bf94e03076a02ef15fa3cc5bde42e2d1",
+   "source": "tts",
+   "text": "まる ふたつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "ns_2_square": {
+   "hash": "bfdd71e1cb698d4df06c67ac3f7292f59afe862c",
+   "source": "tts",
+   "text": "しかく ふたつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "ns_2_triangle": {
+   "hash": "cb80dea52b040561cf3c57d628109c087d308dbe",
+   "source": "tts",
+   "text": "さんかく ふたつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "ns_3_circle": {
+   "hash": "8c3bdbeaef39eebcc69dd46490432c429b348a51",
+   "source": "tts",
+   "text": "まる みっつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "ns_3_square": {
+   "hash": "ebe0c68d40e84475421ede99bca7acbe1fe63456",
+   "source": "tts",
+   "text": "しかく みっつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "ns_3_triangle": {
+   "hash": "a3f3ebf18505af4d462b5c19c29f37a549b43ef8",
+   "source": "tts",
+   "text": "さんかく みっつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_1_circle_blue": {
+   "hash": "78bc1844f92a1978190bda57ece3bd435488e01b",
+   "source": "tts",
+   "text": "あおい まる ひとつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_1_circle_red": {
+   "hash": "0749cbd3dee592e2be2e55403854377b5286d6a4",
+   "source": "tts",
+   "text": "あかい まる ひとつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_1_circle_yellow": {
+   "hash": "f6e0dec82c149ba25c3fd478549e0147a5045619",
+   "source": "tts",
+   "text": "きいろい まる ひとつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_1_square_blue": {
+   "hash": "c2ead386dc2885c7369f2f3c33c196d5fb621c5c",
+   "source": "tts",
+   "text": "あおい しかく ひとつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_1_square_red": {
+   "hash": "0f20f2646064557f5da53747f0b277b897662023",
+   "source": "tts",
+   "text": "あかい しかく ひとつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_1_square_yellow": {
+   "hash": "db33618e18f55cdd38a45f3585e8ba4f4a393778",
+   "source": "tts",
+   "text": "きいろい しかく ひとつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_1_triangle_blue": {
+   "hash": "1cb0d1d53cd0fb249a96aae912c8defa0ded572e",
+   "source": "tts",
+   "text": "あおい さんかく ひとつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_1_triangle_red": {
+   "hash": "a4c813572bd1115e873506e07a31a57f6cc78a23",
+   "source": "tts",
+   "text": "あかい さんかく ひとつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_1_triangle_yellow": {
+   "hash": "7f96048afdbfad4a0018a58262db4d0ab0066d1f",
+   "source": "tts",
+   "text": "きいろい さんかく ひとつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_2_circle_blue": {
+   "hash": "b8713e004db3e5723a5423263817d665b3957797",
+   "source": "tts",
+   "text": "あおい まる ふたつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_2_circle_red": {
+   "hash": "ac5456a26dd28f92c6e94960b6e19d339bca8f9e",
+   "source": "tts",
+   "text": "あかい まる ふたつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_2_circle_yellow": {
+   "hash": "a716d4c1549ed3950e29d1b8c446bd4ea59b54f8",
+   "source": "tts",
+   "text": "きいろい まる ふたつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_2_square_blue": {
+   "hash": "24a373c19b827738ffa8ee1953aee6ab1abf64f5",
+   "source": "tts",
+   "text": "あおい しかく ふたつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_2_square_red": {
+   "hash": "e3f0edf1c52cf2134249bc2f38ff51b3a036b324",
+   "source": "tts",
+   "text": "あかい しかく ふたつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_2_square_yellow": {
+   "hash": "646571b688ccf00d98bf504916cf3d30150d9979",
+   "source": "tts",
+   "text": "きいろい しかく ふたつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_2_triangle_blue": {
+   "hash": "b4cf69448d3fde93eaa2ace34b987f035cfa0672",
+   "source": "tts",
+   "text": "あおい さんかく ふたつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_2_triangle_red": {
+   "hash": "20d44638da26d2403727960d27a88cd99bd72439",
+   "source": "tts",
+   "text": "あかい さんかく ふたつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_2_triangle_yellow": {
+   "hash": "e1491ebc5aba91e4b18d461bf0142df31f404d12",
+   "source": "tts",
+   "text": "きいろい さんかく ふたつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_3_circle_blue": {
+   "hash": "ba239ef1c7cf190230e526486150597a24626696",
+   "source": "tts",
+   "text": "あおい まる みっつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_3_circle_red": {
+   "hash": "a291fcaff45fe5d593f3c630c0318b180c6e832b",
+   "source": "tts",
+   "text": "あかい まる みっつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_3_circle_yellow": {
+   "hash": "36a6ef8c74cc759b6734cefd0bbbe1f2e684f977",
+   "source": "tts",
+   "text": "きいろい まる みっつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_3_square_blue": {
+   "hash": "2b4d65ab77d6de2bc157302c5843d978c1fb89ee",
+   "source": "tts",
+   "text": "あおい しかく みっつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_3_square_red": {
+   "hash": "82504f2092969e54c9b61dfeafbff763aac6effb",
+   "source": "tts",
+   "text": "あかい しかく みっつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_3_square_yellow": {
+   "hash": "90942ecd917be3897ca5b8ee7750d43f82dd8045",
+   "source": "tts",
+   "text": "きいろい しかく みっつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_3_triangle_blue": {
+   "hash": "cc132c593e8b03ec98f9b5347163279a0d08c627",
+   "source": "tts",
+   "text": "あおい さんかく みっつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_3_triangle_red": {
+   "hash": "4093f6d174548b548e6bb9b77bd416aa74e80bc6",
+   "source": "tts",
+   "text": "あかい さんかく みっつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "nsc_3_triangle_yellow": {
+   "hash": "d5fb1d4800bf5eefb4a614582f8afcebe7e0aedc",
+   "source": "tts",
+   "text": "きいろい さんかく みっつ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "reprompt": {
+   "hash": "6b8893ad17a2a73c81b14b8cdc86a8ecc28f890a",
+   "source": "tts",
+   "text": "どこでも タッチしてね！",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "s_circle": {
+   "hash": "67bf2d3bba6deb47f3a4e81bca00cff94f53de10",
+   "source": "tts",
+   "text": "まる",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "s_square": {
+   "hash": "22c41708d54fda5f6063d03cf041341d5e62fcc5",
+   "source": "tts",
+   "text": "しかく",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "s_triangle": {
+   "hash": "2fa02ae41dc411651fab7cabc1c5768fb7d1d20c",
+   "source": "tts",
+   "text": "さんかく",
+   "voice": "kokoro-82m/jf_alpha"
+  }
+ },
+ "pt-BR": {
+  "c_blue": {
+   "hash": "1768d39c5bb4a98329b02421d5cdd1466cfe6998",
+   "source": "tts",
+   "text": "azul",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "c_red": {
+   "hash": "79f2b39a9e44c721385e28f76f6b5f89fc272016",
+   "source": "tts",
+   "text": "vermelho",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "c_yellow": {
+   "hash": "985037bfee17370a77724436d3c36fd4f0a70cb3",
+   "source": "tts",
+   "text": "amarelo",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "celebrate": {
+   "hash": "477233b27e5491ce9d1a80bb5828a45c67f5afec",
+   "source": "tts",
+   "text": "Eba! Muito bem!",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "invite": {
+   "hash": "f5621d3dd1184e08fc87a91231d6ffd9e7e70fa1",
+   "source": "tts",
+   "text": "Toque na tela!",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "n_1": {
+   "hash": "ec92b7430684324008169de533bae20fa486d581",
+   "source": "tts",
+   "text": "um",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "n_2": {
+   "hash": "7b426791b417566138311d0f0f30e6351dcf89c3",
+   "source": "tts",
+   "text": "dois",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "n_3": {
+   "hash": "a4316f3116f720b0ee0e9b32ac5ba209377ca1b5",
+   "source": "tts",
+   "text": "três",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "ns_1_circle": {
+   "hash": "a8e68548db066e5756a7a6af9a7fc3712956b675",
+   "source": "tts",
+   "text": "um círculo",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "ns_1_square": {
+   "hash": "1bf582e74ee8b0d9acc2ebe407723b8ed20e84dd",
+   "source": "tts",
+   "text": "um quadrado",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "ns_1_triangle": {
+   "hash": "60924485ff509e113b00f93772a6a37d65b9b8aa",
+   "source": "tts",
+   "text": "um triângulo",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "ns_2_circle": {
+   "hash": "6089c68b00e10461dc54422f7392505ad1762e22",
+   "source": "tts",
+   "text": "dois círculos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "ns_2_square": {
+   "hash": "a2fdcfa50803534b7fc4e3a04bda07f7869e404e",
+   "source": "tts",
+   "text": "dois quadrados",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "ns_2_triangle": {
+   "hash": "26f2ee5dda9a2f022e93fd35f3c9c1ae87409eed",
+   "source": "tts",
+   "text": "dois triângulos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "ns_3_circle": {
+   "hash": "60c06f7e407cbd19eb5d0085243ce12e4454f6a3",
+   "source": "tts",
+   "text": "três círculos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "ns_3_square": {
+   "hash": "9647e9bc0a0cca670e9ec9a4ea1dc313a2b01c2d",
+   "source": "tts",
+   "text": "três quadrados",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "ns_3_triangle": {
+   "hash": "40baca3c195648a995acf0cd89da4ade5a224793",
+   "source": "tts",
+   "text": "três triângulos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_1_circle_blue": {
+   "hash": "c651dd0ae06205243a85954b5d5dd641159d552d",
+   "source": "tts",
+   "text": "um círculo azul",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_1_circle_red": {
+   "hash": "eea8a27efcdb40d949719a462fa02fb34b41ad68",
+   "source": "tts",
+   "text": "um círculo vermelho",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_1_circle_yellow": {
+   "hash": "78e0f2ed2052336c6d60cab4eec5260122f0ac13",
+   "source": "tts",
+   "text": "um círculo amarelo",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_1_square_blue": {
+   "hash": "65a1905b2f488226f722f28e5c93c883cee23583",
+   "source": "tts",
+   "text": "um quadrado azul",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_1_square_red": {
+   "hash": "6d7ed09999e9e710d069a45ff74327b78dbf60c3",
+   "source": "tts",
+   "text": "um quadrado vermelho",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_1_square_yellow": {
+   "hash": "caa2712bf670c4f8a2af42a9c8128e6363193e1a",
+   "source": "tts",
+   "text": "um quadrado amarelo",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_1_triangle_blue": {
+   "hash": "88e35b4c9a20dd6a7104baa12c6c5c4946134f27",
+   "source": "tts",
+   "text": "um triângulo azul",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_1_triangle_red": {
+   "hash": "91c918f9d63e96df201ebde00b14616a638656b8",
+   "source": "tts",
+   "text": "um triângulo vermelho",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_1_triangle_yellow": {
+   "hash": "1c75b6058dfc2a828360d3eba73f9d0b14436c5b",
+   "source": "tts",
+   "text": "um triângulo amarelo",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_2_circle_blue": {
+   "hash": "0dfdfc6f6687336f9764d1ca21b52fe92d5ccd64",
+   "source": "tts",
+   "text": "dois círculos azuis",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_2_circle_red": {
+   "hash": "a2a3b61b4f41b64f70692a8eeba0a4a5096362c4",
+   "source": "tts",
+   "text": "dois círculos vermelhos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_2_circle_yellow": {
+   "hash": "aacf8e38e8395224d742ea469c9d445b1cfb46db",
+   "source": "tts",
+   "text": "dois círculos amarelos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_2_square_blue": {
+   "hash": "0fdbd1892c2c180bbc9a8ad4400816ae681f6e18",
+   "source": "tts",
+   "text": "dois quadrados azuis",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_2_square_red": {
+   "hash": "801905f40ea492afcc1b3f07baee405fc37f8920",
+   "source": "tts",
+   "text": "dois quadrados vermelhos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_2_square_yellow": {
+   "hash": "beea17751c4bbe3a25cdf784d6f9fb2a27afe540",
+   "source": "tts",
+   "text": "dois quadrados amarelos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_2_triangle_blue": {
+   "hash": "7b1437923601c6e60cd8f91e2a6bba993a667706",
+   "source": "tts",
+   "text": "dois triângulos azuis",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_2_triangle_red": {
+   "hash": "55aaa599f8074c2ea5d26b1f659334ac73e18671",
+   "source": "tts",
+   "text": "dois triângulos vermelhos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_2_triangle_yellow": {
+   "hash": "dd0339e653430c527b47c7bed83592666351a629",
+   "source": "tts",
+   "text": "dois triângulos amarelos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_3_circle_blue": {
+   "hash": "55e547ce9a00a71eceb1fa6c54a8e98f3923ce20",
+   "source": "tts",
+   "text": "três círculos azuis",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_3_circle_red": {
+   "hash": "48b7c2b66295f7531561865ceffd0210b1529f79",
+   "source": "tts",
+   "text": "três círculos vermelhos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_3_circle_yellow": {
+   "hash": "6b6652ddc93709885840870cd15d772b9a6f4630",
+   "source": "tts",
+   "text": "três círculos amarelos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_3_square_blue": {
+   "hash": "9b44ce65438f35fb974e17454274842eba298f80",
+   "source": "tts",
+   "text": "três quadrados azuis",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_3_square_red": {
+   "hash": "4440078abb513cfdc896e0b8938873f0d575df59",
+   "source": "tts",
+   "text": "três quadrados vermelhos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_3_square_yellow": {
+   "hash": "15efb4088741a1eaf458a0c38390bb1174cd2799",
+   "source": "tts",
+   "text": "três quadrados amarelos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_3_triangle_blue": {
+   "hash": "cd2ed1b67e472a6f79a47000a0bb966759e120c9",
+   "source": "tts",
+   "text": "três triângulos azuis",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_3_triangle_red": {
+   "hash": "697127d972d4db252c99b57ad028f973a6c1f8d0",
+   "source": "tts",
+   "text": "três triângulos vermelhos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "nsc_3_triangle_yellow": {
+   "hash": "3afe236ed025ce7d1c9b7c7fb9d460dfda116f24",
+   "source": "tts",
+   "text": "três triângulos amarelos",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "reprompt": {
+   "hash": "95ecad2a237e69c8e888a7735e46154dca9adb22",
+   "source": "tts",
+   "text": "Toque em qualquer lugar!",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "s_circle": {
+   "hash": "b54490df29b924fd9e54887d708a36de92dc5fd3",
+   "source": "tts",
+   "text": "círculo",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "s_square": {
+   "hash": "6cd98670efeb45b0c3b29f210299b07d207b9f46",
+   "source": "tts",
+   "text": "quadrado",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "s_triangle": {
+   "hash": "a6e99968a934c2c76b921ceb0063cbba87b62cde",
+   "source": "tts",
+   "text": "triângulo",
+   "voice": "kokoro-82m/pf_dora"
+  }
+ }
+}
