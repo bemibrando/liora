@@ -1,0 +1,32 @@
+name: liora
+description: "Liora: a free, ad-free learning app for young children."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+
+# Every runtime dependency needs an ADR note and an entry in the allowlist in
+# test/release/offline_and_privacy_test.dart (ADR-001 §9).
+dependencies:
+  flutter:
+    sdk: flutter
+  just_audio: ^0.10.0
+  audio_session: ^0.2.0
+  path_provider: ^2.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    - assets/lessons/
+    - assets/i18n/en/
+    - assets/i18n/pt-BR/
+    - assets/i18n/ja/
+    - assets/audio/en/
+    - assets/audio/pt-BR/
+    - assets/audio/ja/
+    - assets/audio/sfx/
