@@ -48,6 +48,14 @@ android {
         }
     }
 
+    // Compress native libraries in the APK: about half the download size, so a
+    // test APK can be shared by email or chat. Costs a little install space.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.findByName("test") ?: signingConfigs.getByName("debug")
