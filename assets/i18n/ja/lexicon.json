@@ -1,0 +1,15 @@
+{
+  "plural": "none",
+  "defaultGender": "m",
+  "number": {
+    "1": { "bare": "いち", "tsu": "ひとつ" },
+    "2": { "bare": "に", "tsu": "ふたつ" },
+    "3": { "bare": "さん", "tsu": "みっつ" }
+  },
+  "shape": { "circle": "まる", "square": "しかく", "triangle": "さんかく" },
+  "color": {
+    "red": { "base": "あか", "attr": "あかい" },
+    "blue": { "base": "あお", "attr": "あおい" },
+    "yellow": { "base": "きいろ", "attr": "きいろい" }
+  }
+}

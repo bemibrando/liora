@@ -1,0 +1,11 @@
+{
+  "number": "{n:bare}",
+  "shape": "{shape}",
+  "color": "{color:base}",
+  "colorShape": "{color:attr} {shape}",
+  "numberShape": "{shape} {n:tsu}",
+  "numberShapeColor": "{color:attr} {shape} {n:tsu}",
+  "invite": "がめんを タッチしてね！",
+  "reprompt": "どこでも タッチしてね！",
+  "celebrate": "やったね！ よく できました！"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "L1",
+  "sessions": 2,
+  "setup": {
+    "color1": { "kind": "color", "from": "primaries" },
+    "shape1": { "kind": "shape", "from": "shapes" }
+  },
+  "steps": [
+    { "do": "introColor", "color": "color1" },
+    { "do": "introShape", "shape": "shape1", "color": "color1", "say": "shape" },
+    { "do": "clear" },
+    { "do": "count", "shape": "shape1", "color": "color1", "to": 3, "say": "number" },
+    { "do": "count", "shape": "shape1", "color": "color1", "to": 3, "say": "numberShape" },
+    { "do": "count", "shape": "shape1", "color": "color1", "to": 3, "say": "numberShapeColor" },
+    { "do": "celebrate" }
+  ]
+}

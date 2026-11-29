@@ -1,0 +1,11 @@
+{
+  "number": "{n}",
+  "shape": "{shape}",
+  "color": "{color}",
+  "colorShape": "{shape} {color}",
+  "numberShape": "{n} {shape}",
+  "numberShapeColor": "{n} {shape} {color}",
+  "invite": "Toque na tela!",
+  "reprompt": "Toque em qualquer lugar!",
+  "celebrate": "Eba! Muito bem!"
+}

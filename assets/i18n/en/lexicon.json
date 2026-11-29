@@ -1,0 +1,11 @@
+{
+  "plural": "oneOther",
+  "defaultGender": "m",
+  "number": { "1": "one", "2": "two", "3": "three" },
+  "shape": {
+    "circle": { "one": "circle", "other": "circles" },
+    "square": { "one": "square", "other": "squares" },
+    "triangle": { "one": "triangle", "other": "triangles" }
+  },
+  "color": { "red": "red", "blue": "blue", "yellow": "yellow" }
+}

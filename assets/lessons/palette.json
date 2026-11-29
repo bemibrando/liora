@@ -1,0 +1,20 @@
+{
+  "pools": {
+    "primaries": ["red", "blue", "yellow"],
+    "shapes": ["circle", "square", "triangle"],
+    "mixes": ["purple", "green", "orange"]
+  },
+  "mixTable": {
+    "purple": ["red", "blue"],
+    "green": ["blue", "yellow"],
+    "orange": ["red", "yellow"]
+  },
+  "colors": {
+    "red": "#E53935",
+    "blue": "#1E88E5",
+    "yellow": "#FDD835",
+    "purple": "#8E24AA",
+    "green": "#43A047",
+    "orange": "#FB8C00"
+  }
+}

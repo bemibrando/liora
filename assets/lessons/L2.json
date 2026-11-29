@@ -1,0 +1,8 @@
+{
+  "id": "L2",
+  "extends": "L1",
+  "setup": {
+    "color1": { "kind": "color", "from": "primaries", "notIn": ["L1.color1"] },
+    "shape1": { "kind": "shape", "from": "shapes", "notIn": ["L1.shape1"] }
+  }
+}

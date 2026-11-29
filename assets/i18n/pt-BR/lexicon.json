@@ -1,0 +1,25 @@
+{
+  "plural": "oneOther",
+  "defaultGender": "m",
+  "number": {
+    "1": { "m": "um", "f": "uma" },
+    "2": { "m": "dois", "f": "duas" },
+    "3": "três"
+  },
+  "shape": {
+    "circle": { "gender": "m", "one": "círculo", "other": "círculos" },
+    "square": { "gender": "m", "one": "quadrado", "other": "quadrados" },
+    "triangle": { "gender": "m", "one": "triângulo", "other": "triângulos" }
+  },
+  "color": {
+    "red": {
+      "m": { "one": "vermelho", "other": "vermelhos" },
+      "f": { "one": "vermelha", "other": "vermelhas" }
+    },
+    "blue": { "one": "azul", "other": "azuis" },
+    "yellow": {
+      "m": { "one": "amarelo", "other": "amarelos" },
+      "f": { "one": "amarela", "other": "amarelas" }
+    }
+  }
+}
