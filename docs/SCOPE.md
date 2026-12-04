@@ -38,17 +38,28 @@ Ages 1.5 to 8 cover very different abilities, so the design splits them into ban
 | **Preschool** | 3–5 | Starting | Voice-first, text as support. Counting, colors, shapes. |
 | **Early school** | 5–8 | Yes | Text plus voice. Addition, subtraction, then multiplication and division. |
 
-The child's **age** in the profile picks the starting band and level. The parent can change it.
+The child's **birthday** in the profile picks the starting band and level. The band is worked out from the birthday's **month and year**; the day is not needed for it (see §3.1). The parent can change it.
 
 ## 3. Accounts & Profiles
 
 - **Parent account**: sign-up and login are for the parent only.
 - **Up to 10 child profiles** per parent account. Each has:
-  - **Age** (sets the starting band and level)
+  - **Birthday, full date: day, month and year** (three pickers; sets the starting band and level). See §3.1.
   - **Gender** (used for the default character **[?]**)
   - **Username** (display name; no child login or password **[?]**)
   - **Profile picture**: an animal/character icon the parent picks, so toddlers can find themselves in the picker.
   - **Language** (pt-BR, EN or JA)
+
+### 3.1 Birthday (full date) — board decision, 2026-12-04 (LIO-58)
+
+- For each child the parent enters the **full birthday: day, month and year** (three pickers, as in the approved UI preview v6, screen 3 "Add child").
+- **Why the day is collected.** The only candidate use of the day is an **optional birthday-day greeting**. Everything else that uses the birthday works with month and year alone: the **age band**, the **start lesson** and the **age shown in the parent area**.
+- **A conscious board choice.** Bea (CPO) recommended collecting **month and year only**, for data minimisation: Lex found the day hard to justify under LGPD art. 6 III and art. 14 §4 and GDPR art. 5(1)(c) (LIO-55), and Eli found no learning need for it (LIO-57). The board weighed this and decided on **2026-12-04 (LIO-58)** to keep the full date. The decision stands until the board changes it.
+- The birthday-day greeting is named here only as the reason for the day. Building it is not part of this decision; if wanted, it goes through the normal flow (UI preview, board approval).
+- Related records: decision log and risk-register entry (a human lawyer may still call the day unnecessary) by Gil, LIO-79; purpose, written reason and conditions in the data register by Lex, LIO-81.
+
+### 3.2 Switching and the parental gate
+
 - Switch between children from a picture-based profile picker (toddlers can't read names).
 - **Parental gate** (e.g., "hold for 3 seconds" or a simple adult question) before settings, account and anything that leaves the app.
 
@@ -142,7 +153,7 @@ Every activity is made of the same pieces, so new tracks later reuse them:
 
 ### 5.6 Parent area (behind the parental gate)
 
-- **Profiles**: add, edit or remove children (name, picture, age, language).
+- **Profiles**: add, edit or remove children (name, picture, birthday, language).
 - **Progress per child**: levels completed per track, stars earned, time played this week.
 - **Settings**: app language for the parent area, sound/music volume, **daily time limit** (off by default) **[?]**.
 - **Account**: email, password, delete account and all data (required for children's-privacy compliance).
@@ -153,7 +164,7 @@ Every activity is made of the same pieces, so new tracks later reuse them:
 
 1. **Welcome** → choose the parent's language.
 2. **Create parent account** (email + password) and accept the privacy notice.
-3. **Add the first child**: picture, name, age, language. The age sets the band and starting level.
+3. **Add the first child**: picture, name, birthday (day, month, year), language. The birthday sets the band and starting level.
 4. **Download** the voice pack for that child's language (core content ships with the app).
 5. **"Hand the device to your child"** screen → the child's home screen opens.
 
