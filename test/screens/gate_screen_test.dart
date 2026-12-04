@@ -64,23 +64,33 @@ void main() {
       await unmount(tester);
     });
 
-    testWidgets('the ⚙ is the only way in: the old LIO-7 corner gate and its visible '
-        'parent button are gone', (tester) async {
-      final s = await pumpShell(tester, doc: oneChild());
-      await quiet(tester, s.clips);
-      expect(icon, findsOneWidget);
-      expect(find.byKey(const Key('home-start-card')), findsOneWidget);
-      expect(find.byKey(const Key('parent-hotspot')), findsNothing);
-      expect(find.byKey(const Key('reset-progress')), findsNothing);
-      // A 3 s hold on the top-left corner (where the old hotspot was) opens nothing.
-      final g = await tester.startGesture(const Offset(6, 6));
-      await tester.pump(const Duration(seconds: 3));
-      await g.up();
-      await settle(tester);
-      expect(gateOpen, findsNothing);
-      expect(find.byKey(const Key('reset-progress')), findsNothing);
-      await unmount(tester);
-    });
+    for (final e in v6Screens.entries) {
+      testWidgets('${e.key}: the ⚙ is the only way in: the old LIO-7 corner gate and its '
+          'visible parent button are gone', (tester) async {
+        final s = await pumpShell(tester, doc: oneChild(), size: e.value);
+        await quiet(tester, s.clips);
+        expect(icon, findsOneWidget);
+        expect(find.byKey(const Key('home-start-card')), findsOneWidget);
+        expect(find.byKey(const Key('parent-hotspot')), findsNothing);
+        expect(find.byKey(const Key('reset-progress')), findsNothing);
+        // The ⚙ sits in the top-right corner (preview v6 `parentIcon`: phone
+        // top 58 / right 22, tablet top 20 / right 20), so the probe below can
+        // only land where the old hotspot was, never on the ⚙.
+        const corner = Offset(6, 6);
+        final iconRect = tester.getRect(icon);
+        expect(iconRect.left, greaterThan(e.value.width / 2), reason: '⚙ on the right');
+        expect(iconRect.top, lessThan(e.value.height / 4), reason: '⚙ at the top');
+        expect(iconRect.inflate(minGap).contains(corner), isFalse);
+        // A 3 s hold on the top-left corner (where the old hotspot was) opens nothing.
+        final g = await tester.startGesture(corner);
+        await tester.pump(const Duration(seconds: 3));
+        await g.up();
+        await settle(tester);
+        expect(gateOpen, findsNothing);
+        expect(find.byKey(const Key('reset-progress')), findsNothing);
+        await unmount(tester);
+      });
+    }
   });
 
   group('step 2: a number written in words', () {

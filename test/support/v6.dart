@@ -599,8 +599,13 @@ bool sameRect(Rect a, Rect b, {double eps = 1.0}) =>
 /// [sameAction] lists keys of targets that do the same thing and may overlap
 /// (home: the Start card, the play button inside it and the animal leaning
 /// over its edge all start the class).
+///
+/// [viewport]: the scrolling area of a screen that scrolls (phone picker with
+/// 4–10 children). A target cut by its edge shows only its visible part in
+/// the semantics tree, so it is left out of the size rule here; the caller
+/// must measure it whole after scrolling it into view.
 void expectChildTargets(WidgetTester tester, AgeBand band,
-    {List<String> sameAction = const [], String where = ''}) {
+    {List<String> sameAction = const [], String where = '', Rect? viewport}) {
   final min = bandMin(band);
   final icon = find.byKey(const Key('parent-icon'));
   expect(icon, findsOneWidget, reason: '$where: the parent icon is on every child screen');
@@ -613,10 +618,16 @@ void expectChildTargets(WidgetTester tester, AgeBand band,
 
   final targets = tapTargets(tester);
   expect(targets, isNotEmpty, reason: where);
+  bool cutByViewport(Rect r) =>
+      viewport != null &&
+      ((r.top - viewport.top).abs() < 0.5 ||
+          (r.bottom - viewport.bottom).abs() < 0.5 ||
+          (r.left - viewport.left).abs() < 0.5 ||
+          (r.right - viewport.right).abs() < 0.5);
   final small = <Target>[];
   for (final t in targets) {
     final isIcon = sameRect(t.rect, iconRect, eps: 2);
-    if (!isIcon && shortSide(t.rect) < min - 0.01) small.add(t);
+    if (!isIcon && shortSide(t.rect) < min - 0.01 && !cutByViewport(t.rect)) small.add(t);
   }
   expect(small, isEmpty,
       reason: '$where: every child target is at least $min (band $band); '
