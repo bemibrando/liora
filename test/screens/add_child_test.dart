@@ -8,9 +8,9 @@ import '../support/v6.dart';
 /// rev 2 §1, §7). Animal, optional nickname, FULL birthday (day, month,
 /// year), play language, start lesson L0; age and band shown.
 ///
-/// Held until the board approves LIO-77 (CTO, 4 Dec): the age note for ages
-/// outside 1½–8 and the birthday picker range. Ages outside the range are
-/// covered at store level in profile_store_test.dart (never blocked).
+/// v8 (board-approved preview v8, LIO-77): the under-1½ note, shown once per
+/// child, and the birthday year list are in age_note_test.dart. v8 has no
+/// over-8 note and no age line.
 Future<void> pickBirthday(WidgetTester tester, int d, int m, int y) async {
   Future<void> pick(String field, String option) async {
     await tester.ensureVisible(find.byKey(Key(field)));

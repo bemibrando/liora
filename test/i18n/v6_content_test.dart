@@ -10,10 +10,11 @@ import '../support/v6.dart';
 /// from `screens-v6-content` on LIO-62 (Noa owns the text; these tests
 /// enforce it).
 ///
-/// Held, not required yet (CTO, 4 Dec): the age note keys `add.ageNote.*` and
-/// the Progress title `progress.week` wait for the board on LIO-77. If they
-/// are in the files they must still match across languages (the parity
-/// tests below cover every key that exists).
+/// v8 (board-approved preview v8, LIO-77): the Progress title `progress.week`
+/// is required. Held, not required yet: the age note keys (proposed
+/// `add.ageNote.title`, `add.ageNote.under`, `add.ageNote.underNoName` with
+/// `{name}`) wait for Mei on LIO-88. If they are in the files they must still
+/// match across languages (the parity tests below cover every key that exists).
 const requiredKeys = <String, List<String>>{
   'voice.json': [
     'welcome.intro', 'welcome.say.ptBR', 'welcome.say.en', 'welcome.say.ja', 'welcome.offline',
@@ -51,6 +52,7 @@ const requiredKeys = <String, List<String>>{
     'profiles.removeConfirm', 'progress.title', 'progress.emptyTitle', 'progress.emptyBody',
     'progress.lessons', 'progress.next', 'progress.lesson0', 'progress.met', 'progress.onlyL0',
     'progress.change', 'progress.calendar', 'progress.stickersOne', 'progress.stickersOther',
+    'progress.week',
     'settings.title', 'settings.sub', 'settings.lang', 'settings.langHelp', 'settings.sfx',
     'settings.music', 'settings.rest', 'settings.restHelp', 'settings.restValue',
     'settings.motion', 'settings.motionHelp', 'account.title', 'account.email',

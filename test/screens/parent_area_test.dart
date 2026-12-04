@@ -11,9 +11,9 @@ import '../support/v6.dart';
 /// spec v6 §10–12; ADR-003 rev 2 §1, §4, §6; v7 addendum "Names in the
 /// phone's Japanese font"). Account (13) is phase 2.
 ///
-/// Held until the board approves LIO-77 (CTO, 4 Dec): the age note on Edit,
-/// and the Progress class-count title and label. The count rule itself is in
-/// test/play/play_rules_test.dart.
+/// v8 (board-approved preview v8, LIO-77): the under-1½ note on Edit is in
+/// age_note_test.dart; the Progress title is `progress.week` (P1 below). The
+/// count rule itself is in test/play/play_rules_test.dart, unchanged.
 const bundledFamilies = {'Baloo 2', 'Nunito', 'M PLUS Rounded 1c'};
 
 void main() {
@@ -215,6 +215,21 @@ void main() {
       expect(allTexts(tester).where(banned.hasMatch), isEmpty);
       await unmount(tester);
     });
+
+    for (final lang in v6Languages) {
+      testWidgets('P1, $lang: the class count is titled with progress.week ("Classes in the last '
+          '7 days"), never "this week"', (tester) async {
+        await pumpParentArea(tester, three(), parent: lang);
+        await tapKey(tester, 'pa-tab-progress');
+        await tapKey(tester, 'progress-child-met');
+        final st = strings[lang]!;
+        expect(anyTextEquals(tester, st['progress.week']!), isTrue,
+            reason: '$lang: ${allTexts(tester)}');
+        expect(allTexts(tester).where((t) => RegExp('this week', caseSensitive: false).hasMatch(t)),
+            isEmpty, reason: 'the v6 label is gone');
+        await unmount(tester);
+      });
+    }
 
     testWidgets('a resting child shows "Next class in N min" in whole minutes', (tester) async {
       await pumpParentArea(tester, three());
