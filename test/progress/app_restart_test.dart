@@ -24,12 +24,29 @@ void main() {
       JsonFileProgressStore(file), FakeClock(),
       lessons: repo, random: Random(seed));
 
-  test('first launch with no file starts at L1', () async {
-    expect(await open().currentLesson(), 'L1');
+  // LIO-47: L0 comes first now. The L1/L2 restart tests start from a saved file
+  // where L0 is done.
+  void saveL0Done() => file.writeAsStringSync(jsonEncode({
+        'schemaVersion': 1,
+        'deviceId': '00000000000000000000000000000005',
+        'settings': <String, dynamic>{},
+        'profiles': {
+          'default': {
+            'lessons': {
+              'L0': {'setup': <String, dynamic>{}, 'setupSeed': 0, 'sessionsCompleted': 2},
+            },
+            'events': <Object>[],
+          },
+        },
+      }));
+
+  test('first launch with no file starts at L0', () async {
+    expect(await open().currentLesson(), 'L0');
   });
 
   test('progress and setup survive restarts: L1, restart, L1, restart, L2',
       () async {
+    saveL0Done();
     final a = open(seed: 1);
     final s1 = await a.startSession();
     await a.completeSession();
@@ -47,6 +64,7 @@ void main() {
 
   test('a setup chosen before an unfinished session survives a restart',
       () async {
+    saveL0Done();
     final s1 = await open(seed: 1).startSession();
     final s2 = await open(seed: 2).startSession();
     expect((s2.lessonId, s2.sessionNumber), ('L1', 1));
@@ -54,13 +72,14 @@ void main() {
   });
 
   test('reset survives a restart', () async {
+    saveL0Done();
     final a = open();
     for (var i = 0; i < 2; i++) {
       await a.startSession();
       await a.completeSession();
     }
     await a.reset();
-    expect(await open().currentLesson(), 'L1');
+    expect(await open().currentLesson(), 'L0');
   });
 
   test('language survives a restart', () async {
@@ -70,6 +89,7 @@ void main() {
 
   test('the file is schema v1 JSON and no temp files are left behind',
       () async {
+    saveL0Done();
     final a = open();
     await a.startSession();
     await a.completeSession();

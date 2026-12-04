@@ -98,6 +98,21 @@ Future<void> _playUntil(WidgetTester tester, _Harness h, bool Function() done,
   fail('lesson did not reach the expected point');
 }
 
+// LIO-47: L0 comes first now; this screen plays L1/L2, so its tests start with L0 done.
+ProgressDoc _onL1() => ProgressDoc.fromJson({
+      'schemaVersion': 1,
+      'deviceId': '00000000000000000000000000000001',
+      'settings': {'language': 'en'},
+      'profiles': {
+        'default': {
+          'lessons': {
+            'L0': {'setup': <String, dynamic>{}, 'setupSeed': 0, 'sessionsCompleted': 2},
+          },
+          'events': <Object>[],
+        },
+      },
+    });
+
 ProgressDoc _onL2() => ProgressDoc.fromJson({
       'schemaVersion': 1,
       'deviceId': '00000000000000000000000000000002',
@@ -105,6 +120,7 @@ ProgressDoc _onL2() => ProgressDoc.fromJson({
       'profiles': {
         'default': {
           'lessons': {
+            'L0': {'setup': <String, dynamic>{}, 'setupSeed': 0, 'sessionsCompleted': 2},
             'L1': {
               'setup': {'color1': 'red', 'shape1': 'circle'},
               'setupSeed': 1,
@@ -117,48 +133,15 @@ ProgressDoc _onL2() => ProgressDoc.fromJson({
     });
 
 void main() {
-  for (final entry in testScreens.entries) {
-    testWidgets('${entry.key}: a whole session by tapping anywhere; shapes '
-        'stay inside safe margins and never overlap, also after rotating',
-        (tester) async {
-      var (size, padding) = entry.value;
-      final h = await _pumpLesson(tester, size: size, padding: padding);
-
-      void check() {
-        final rects = _shapeRects(tester);
-        expect(anyOverlap(rects), isFalse);
-        final safe = safeRect(size, padding);
-        for (final r in rects) {
-          expect(insideRect(r, safe, eps: 0.5), isTrue, reason: '$r outside $safe');
-        }
-      }
-
-      // Round 1 done, then rotate.
-      await _playUntil(tester, h, () => h.contentLines.length >= 5 && !h.voice.isSpeaking,
-          check: check);
-      (size, padding) = (size.flipped, EdgeInsets.fromLTRB(
-          padding.top, padding.left, padding.bottom, padding.right));
-      _setScreen(tester, size, padding);
-      await _settle(tester);
-      check();
-
-      await _playUntil(tester, h, () => h.contentLines.length >= 11 && !h.voice.isSpeaking,
-          check: check);
-      await _quiet(tester, h.voice);
-      await tester.pump(const Duration(seconds: 3));
-
-      expect(h.contentLines.length, 11);
-      expect(h.voice.overlaps, 0);
-      final doc = (await h.store.load()).toJson();
-      expect(doc['profiles']['default']['lessons']['L1']['sessionsCompleted'], 1);
-
-      await tester.pumpWidget(const SizedBox()); // dispose: no timers left
-    });
-  }
+  // LIO-47: retired "a whole session by tapping anywhere" (4 screen sizes). It used
+  // the LIO-7 rule "any tap anywhere goes forward", which the board replaced with
+  // right half = next, left half = back (LIO-17, LIO-20). L1/L2 are on hold; their
+  // class tests are rewritten with their plan. Layout checks for L0 are in
+  // test/l0/l0_counting_test.dart.
 
   testWidgets('no timer ends a round: 10 idle minutes change nothing, '
       'then a tap still works', (tester) async {
-    final h = await _pumpLesson(tester);
+    final h = await _pumpLesson(tester, initial: _onL1());
     // Reach round 1 with one shape on screen.
     await _playUntil(tester, h, () => h.contentLines.length >= 3 && !h.voice.isSpeaking);
     final shapesBefore = _shapeRects(tester).length;
@@ -192,7 +175,7 @@ void main() {
     }
 
     testWidgets('a tap or a 1 s hold does not open the menu', (tester) async {
-      final h = await _pumpLesson(tester);
+      final h = await _pumpLesson(tester, initial: _onL1());
       await _quiet(tester, h.voice);
       await tester.tap(find.byKey(const Key('parent-hotspot')));
       await _settle(tester);
@@ -204,7 +187,7 @@ void main() {
     });
 
     testWidgets('a 3 s hold opens it without advancing the lesson; holding '
-        'reset returns progress to L1', (tester) async {
+        'reset returns progress to L0', (tester) async {
       final h = await _pumpLesson(tester, initial: _onL2());
       await _playUntil(tester, h, () => h.contentLines.length >= 2 && !h.voice.isSpeaking);
       // L2 differs from the saved L1 setup.
@@ -220,7 +203,7 @@ void main() {
 
       await hold(tester, find.byKey(const Key('reset-progress')),
           const Duration(seconds: 3));
-      expect(await h.progress.currentLesson(), 'L1');
+      expect(await h.progress.currentLesson(), 'L0');
       final lessons = (await h.store.load()).toJson()['profiles']['default']['lessons'] as Map;
       expect((lessons['L1'] as Map?)?['sessionsCompleted'] ?? 0, 0);
       await tester.pumpWidget(const SizedBox());
