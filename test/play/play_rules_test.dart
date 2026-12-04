@@ -12,7 +12,8 @@ import '../support/v6.dart';
 /// - the class count is a rolling last 7 days in calendar days: today plus the
 ///   6 days before, by the device's local date, counted by finish time (Eli on
 ///   LIO-84 and LIO-87, relayed by Nina on LIO-83). A finish time in the future
-///   is NOT tested yet: Eli's two answers disagree (see the LIO-65 test plan).
+///   (clock set back) counts as today: the window starts at today − 6 days,
+///   00:00 local, and has no upper bound (Eli on LIO-84, 18:27 UTC; E8).
 void main() {
   var n = 0;
   String eid() => (n++).toRadixString(16).padLeft(32, 'e');
@@ -94,6 +95,8 @@ void main() {
       final (play, clock) = await playWith({'a': [at]});
       clock.advance(const Duration(hours: -3)); // the phone's clock went back
       final s = await play.homeState('a');
+      // Both Ready and Resting are allowed here; the rule is only that a
+      // rest, if shown, is never longer than 1 hour.
       if (s is Resting) {
         expect(s.until.difference(clock.now()), lessThanOrEqualTo(const Duration(hours: 1)));
         expect(minutesLeft(s.until, clock.now()), lessThanOrEqualTo(60));
@@ -244,13 +247,32 @@ void main() {
       // saved (`at`), and it is inside the window.
       expect(await countAt([local(-2, 0, 10)], viewing), 1);
       // Started inside the window but not finished: no classCompleted event,
-      // so nothing to count.
-      expect(await countAt([], viewing), 0);
+      // so nothing to count (the empty case is E7).
     });
 
     test('E7: a child with no class in the last 7 days gets 0, not an error or null', () async {
       expect(await countAt([local(-10, 12)], viewing), 0);
       expect(await countAt([], viewing), 0);
+    });
+
+    test('E8: a class with a finish time in the future (clock set back) counts as today; '
+        'the window has no upper bound', () async {
+      // Eli's example (LIO-84, 18:27 UTC): a class finished on 5 Dec at 10:00,
+      // then the clock goes back a day. On 4 Dec that class is "tomorrow", and
+      // the 7-day count is 1.
+      final f = FakeStoreFiles({
+        progressFile: encodeJson(v2Doc([
+          Kid('a', 'cat', earlyBirthday, nickname: 'a', events: [classCompleted(eid(), local(5, 10))]),
+        ])),
+      });
+      final clock = FakeClock(local(5, 15));
+      final play = StoreChildPlay(openStore(f, now: clock.now()), clock: clock);
+      expect(await play.classesThisWeek('a'), 1, reason: '5 Dec 15:00, before the clock moves');
+      clock.advance(const Duration(days: -1)); // 4 Dec 15:00
+      expect(await play.classesThisWeek('a'), 1, reason: '4 Dec 15:00: the class is "tomorrow"');
+      // No upper bound: further in the future still counts, next to a class today.
+      expect(await countAt([local(12, 10)], viewing), 1, reason: '8 days ahead');
+      expect(await countAt([local(4, 9), local(5, 10)], viewing), 2, reason: 'today + "tomorrow"');
     });
   });
 }
