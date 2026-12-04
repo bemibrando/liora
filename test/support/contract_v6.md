@@ -110,3 +110,35 @@ colors → `Color`; px → `double` (1 px = 1 dp); shadows and lips → `List<Bo
 gradients → `LinearGradient` with `begin`/`end` from the CSS angle;
 cubic-bezier → `Cubic`; ms → `Duration`; font stacks → `List<String>` with every family of the
 CSS stack in order (`ui-rounded`, `system-ui`, `sans-serif` included as written).
+
+## v8 additions (preview v8, LIO-77; `v8-design` on LIO-85, CTO-approved on LIO-89)
+Only screens 3, 10 and 11 change. Tests: `test/profiles/age_note_rules_test.dart`,
+`test/profiles/age_note_store_test.dart`, `test/profiles/birthday_years_test.dart`,
+`test/screens/age_note_test.dart`, and P1 in `test/screens/parent_area_test.dart`. Helpers:
+`test/support/v8.dart`.
+```dart
+// profiles (re-exported through liora_v6.dart), exactly v8-design §1 and §3:
+bool isUnderOneAndHalf(Birthday b, DateTime today);   // completed months < 18, counted like ageBandFor
+bool showAgeNote({required Birthday? entered, required bool ageNoteSeen, required DateTime today});
+bool ageNoteSeenAfterSave({required bool before, required Birthday saved, required DateTime today});
+List<int> birthdayYears(DateTime today);              // [today.year … today.year - 100], newest first
+class ChildProfile { …; bool ageNoteSeen;                                   // v8-design §1
+                     ChildProfile copyWith({…, bool? ageNoteSeen}); }       // (added) parameter
+class NewChild { NewChild({…, bool ageNoteSeen = false}); }                 // (added) parameter
+```
+- **File:** `profiles.<id>.ageNoteSeen` (bool). A missing field reads as `false`. Schema stays 2;
+  loading a v2 file never writes it. Written in the same single write as the rest of the profile.
+  Once `true`, no `update` stores `false` (also not an explicit `copyWith(ageNoteSeen: false)`).
+- **Year list:** the screen takes "today" from `Clock.now()` **in device local time**
+  (`toLocal()`), so 31 Dec 23:30 local still lists that year first (Y3).
+- **Widget keys:** `age-note` (v8-design §1), directly under `birthday-field`; **(added)**
+  `profile-edit-save` (Save on Edit) and `profile-edit-back` (leave Edit without saving).
+  Edit uses the same `BirthdayField` keys as Add child (`birthday-day|month|year`, options
+  `birthday-<part>-<n>`).
+- **Semantics:** the note is one `Semantics(liveRegion: true)` node whose label is the title then
+  the body (nothing else: the info icon is excluded). It exists only while the note is shown. No
+  `SemanticsService` announcement, no sound, no clip.
+- **Text keys** (proposal, waiting for Mei on LIO-88): `add.ageNote.title`, `add.ageNote.under`
+  (`{name}`), `add.ageNote.underNoName`. Band sentence: `add.ageOne` / `add.ageOther`.
+- **Progress (P1):** the class-count title is `progress.week`. The count tests in
+  `test/play/play_rules_test.dart` are unchanged.
