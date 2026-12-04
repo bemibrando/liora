@@ -9,8 +9,10 @@ import '../support/v6.dart';
 /// - met = at least 1 class of the level, practised = every class it needs
 ///   (2 for L0), never "learned";
 /// - rest = 1 hour after that child's last class, derived from its events;
-/// - the class count is a rolling last 7 days. The exact 6-vs-7-days edge is
-///   NOT tested yet: it waits for Eli (LIO-83/LIO-84).
+/// - the class count is a rolling last 7 days in calendar days: today plus the
+///   6 days before, by the device's local date, counted by finish time (Eli on
+///   LIO-84 and LIO-87, relayed by Nina on LIO-83). A finish time in the future
+///   is NOT tested yet: Eli's two answers disagree (see the LIO-65 test plan).
 void main() {
   var n = 0;
   String eid() => (n++).toRadixString(16).padLeft(32, 'e');
@@ -135,8 +137,7 @@ void main() {
   });
 
   group('classes in the last 7 days (rolling, device local time)', () {
-    // Midday times and whole days only: the exact edge (6 vs 7 days back,
-    // calendar days vs 7×24 h) is not decided yet (LIO-83/LIO-84).
+    // Midday times and whole days; the edge cases are in the next group.
     DateTime local(int y, int m, int d, [int h = 12]) => DateTime(y, m, d, h);
 
     test('a class today is counted', () async {
@@ -173,6 +174,83 @@ void main() {
 
     test('the count only uses the rolling rule (no Sunday or Monday option)', () {
       expect(WeekStart.values, [WeekStart.last7Days]);
+    });
+  });
+
+  group('last 7 days: the calendar-day edge (Eli, LIO-84/LIO-87)', () {
+    // Viewing day: Friday 4 Dec 2026 (device local time). Day −6 is Saturday
+    // 28 Nov, day −7 is Friday 27 Nov. The `at` of a classCompleted event is
+    // its finish time, saved in UTC.
+    DateTime local(int d, int h, [int m = 0, int s = 0]) =>
+        d >= 1 ? DateTime(2026, 12, d, h, m, s) : DateTime(2026, 11, 30 + d, h, m, s);
+    final viewing = local(4, 15);
+
+    Future<int> countAt(List<DateTime> classes, DateTime now) async {
+      final (play, _) = await playWith({'a': classes}, now: now);
+      return play.classesThisWeek('a');
+    }
+
+    test('E1: a class at 00:00 and at 00:05 on day −6 is counted', () async {
+      expect(await countAt([local(-2, 0, 0)], viewing), 1, reason: '28 Nov 00:00');
+      expect(await countAt([local(-2, 0, 5)], viewing), 1, reason: '28 Nov 00:05');
+    });
+
+    test('E2: a class at 23:55 and at 23:59:59 on day −7 is not counted '
+        '(7×24 h back would still count it)', () async {
+      expect(await countAt([local(-3, 23, 55)], viewing), 0, reason: '27 Nov 23:55');
+      expect(await countAt([local(-3, 23, 59, 59)], viewing), 0, reason: '27 Nov 23:59:59');
+    });
+
+    test('E3: today and the 6 days before all count: one class a day for 8 days gives 7',
+        () async {
+      final days = [for (var d = -3; d <= 4; d++) local(d, 12)]; // 27 Nov .. 4 Dec
+      expect(days.length, 8);
+      expect(await countAt(days, viewing), 7);
+    });
+
+    test('E4: the number changes only at local midnight, never during the day', () async {
+      // A class on day −6 at 08:00. Early and late on the viewing day it
+      // counts; 7×24 h back from 23:59 would already have dropped it.
+      final c = [local(-2, 8)];
+      expect(await countAt(c, local(4, 0, 0)), 1, reason: '4 Dec 00:00');
+      expect(await countAt(c, local(4, 7, 59)), 1, reason: '4 Dec 07:59');
+      expect(await countAt(c, local(4, 23, 59)), 1, reason: '4 Dec 23:59');
+      expect(await countAt(c, local(5, 0, 0)), 0, reason: '5 Dec 00:00: now day −7');
+      expect(await countAt(c, local(5, 0, 5)), 0, reason: '5 Dec 00:05');
+    });
+
+    test('E5: recomputed when viewed, never a stored count: the same store drops the class '
+        'when the clock passes midnight, and reading the count writes nothing', () async {
+      final f = FakeStoreFiles({
+        progressFile: encodeJson(v2Doc([
+          Kid('a', 'cat', earlyBirthday, nickname: 'a', events: [classCompleted(eid(), local(-2, 8))]),
+        ])),
+      });
+      final clock = FakeClock(local(4, 23, 59));
+      final play = StoreChildPlay(openStore(f, now: clock.now()), clock: clock);
+      expect(await play.classesThisWeek('a'), 1);
+      f.log.clear(); // any first-open migration write is not about the count
+      expect(await play.classesThisWeek('a'), 1);
+      clock.advance(const Duration(minutes: 1)); // 5 Dec 00:00
+      expect(await play.classesThisWeek('a'), 0);
+      clock.advance(const Duration(minutes: 5)); // 5 Dec 00:05
+      expect(await play.classesThisWeek('a'), 0);
+      expect(f.log.where((e) => e.$1 == FileOp.writeAtomic), isEmpty,
+          reason: 'no pre-computed count is saved');
+    });
+
+    test('E6: a class that crosses the boundary counts by its finish time', () async {
+      // Started 23:50 on day −7, finished 00:10 on day −6: only the finish is
+      // saved (`at`), and it is inside the window.
+      expect(await countAt([local(-2, 0, 10)], viewing), 1);
+      // Started inside the window but not finished: no classCompleted event,
+      // so nothing to count.
+      expect(await countAt([], viewing), 0);
+    });
+
+    test('E7: a child with no class in the last 7 days gets 0, not an error or null', () async {
+      expect(await countAt([local(-10, 12)], viewing), 0);
+      expect(await countAt([], viewing), 0);
     });
   });
 }

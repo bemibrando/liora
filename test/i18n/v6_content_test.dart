@@ -11,10 +11,10 @@ import '../support/v6.dart';
 /// enforce it).
 ///
 /// v8 (board-approved preview v8, LIO-77): the Progress title `progress.week`
-/// is required. Held, not required yet: the age note keys (proposed
-/// `add.ageNote.title`, `add.ageNote.under`, `add.ageNote.underNoName` with
-/// `{name}`) wait for Mei on LIO-88. If they are in the files they must still
-/// match across languages (the parity tests below cover every key that exists).
+/// and the under-1½ age note keys `add.ageNote.title`, `add.ageNote.under` and
+/// `add.ageNote.underNoName`, with `{name}` (key set confirmed by Mei on
+/// LIO-88; the text moves into the files on LIO-95). The v7 over-8 note and
+/// age line keys are gone.
 const requiredKeys = <String, List<String>>{
   'voice.json': [
     'welcome.intro', 'welcome.say.ptBR', 'welcome.say.en', 'welcome.say.ja', 'welcome.offline',
@@ -52,7 +52,7 @@ const requiredKeys = <String, List<String>>{
     'profiles.removeConfirm', 'progress.title', 'progress.emptyTitle', 'progress.emptyBody',
     'progress.lessons', 'progress.next', 'progress.lesson0', 'progress.met', 'progress.onlyL0',
     'progress.change', 'progress.calendar', 'progress.stickersOne', 'progress.stickersOther',
-    'progress.week',
+    'progress.week', 'add.ageNote.title', 'add.ageNote.under', 'add.ageNote.underNoName',
     'settings.title', 'settings.sub', 'settings.lang', 'settings.langHelp', 'settings.sfx',
     'settings.music', 'settings.rest', 'settings.restHelp', 'settings.restValue',
     'settings.motion', 'settings.motionHelp', 'account.title', 'account.email',
@@ -124,6 +124,21 @@ void main() {
         expect(problems, isEmpty, reason: problems.join('\n'));
       });
     }
+
+    test('age note (LIO-88): only `under` names the child, and the v7 over-8 note and age '
+        'line keys are gone', () {
+      for (final lang in v6Languages) {
+        final m = readTextFile(lang, 'screens.json');
+        expect(placeholdersOf(m['add.ageNote.under'] ?? ''), {'name'}, reason: lang);
+        expect(placeholdersOf(m['add.ageNote.underNoName'] ?? '{missing}'), isEmpty, reason: lang);
+        expect(placeholdersOf(m['add.ageNote.title'] ?? '{missing}'), isEmpty, reason: lang);
+        final stale = m.keys.where((k) =>
+            (k.startsWith('add.ageNote.') &&
+                !{'add.ageNote.title', 'add.ageNote.under', 'add.ageNote.underNoName'}.contains(k)) ||
+            k.startsWith('ageNote.'));
+        expect(stale, isEmpty, reason: '$lang: over-8 note, age line or old LIO-86 names');
+      }
+    });
 
     test('no v6 key is defined in two files of the same language', () {
       for (final lang in v6Languages) {
