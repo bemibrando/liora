@@ -1,9 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/liora_v6.dart';
-import '../support/v8.dart';
 
 /// v8 birthday year list (`v8-design` §3 on LIO-85; board answer on LIO-77:
 /// the current year back 100 years, computed every time, no constant year).
@@ -50,23 +47,9 @@ void main() {
       expect(birthdayYears(DateTime(2026, 12, 31, 23, 59, 59)).first, 2026);
       expect(birthdayYears(DateTime(2027, 1, 1)).first, 2027);
     });
-
-    // The screen gets "now" from the clock and must take the year from the
-    // device's local date. The check runs again in a separate `flutter test`
-    // with the time zone fixed to America/Sao_Paulo (UTC−3, no daylight time
-    // since 2019): there, 31 Dec 23:30 local is already 1 Jan in UTC, so a
-    // list built from the UTC year would start at 2027.
-    test('Add child year list at 31 Dec 23:30 in America/Sao_Paulo starts at 2026', () async {
-      final root = Platform.environment['FLUTTER_ROOT'];
-      final flutter = root == null ? 'flutter' : '$root/bin/flutter';
-      final r = await Process.run(
-        flutter,
-        ['test', 'test/screens/age_note_test.dart', '--plain-name', y3PlainName],
-        environment: {'TZ': 'America/Sao_Paulo', y3EnvFlag: '1'},
-      );
-      expect(r.exitCode, 0, reason: 'TZ=America/Sao_Paulo run failed:\n${r.stdout}\n${r.stderr}');
-      expect('${r.stdout}', contains('All tests passed'),
-          reason: 'the Y3 screen test really ran:\n${r.stdout}');
-    }, timeout: const Timeout(Duration(minutes: 10)));
   });
+  // The screen check (y3PlainName in test/screens/age_note_test.dart) runs
+  // again in a separate CI step with TZ=America/Sao_Paulo (UTC−3, no daylight
+  // time since 2019), where 31 Dec 23:30 local is already 1 Jan in UTC. The
+  // command is in test/support/contract_v6.md.
 }

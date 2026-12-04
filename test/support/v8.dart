@@ -5,8 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'v6.dart';
 
-/// Y3: the screen test that test/profiles/birthday_years_test.dart runs again
-/// in a separate `flutter test` with TZ=America/Sao_Paulo.
+/// Y3: the screen test that a separate CI step runs again with
+/// TZ=America/Sao_Paulo and [y3EnvFlag]=1 (command in contract_v6.md).
 const y3PlainName = 'Y3 screen: year list at 31 Dec 23:30 local starts at that year';
 const y3EnvFlag = 'LIORA_Y3_FIXED_TZ';
 

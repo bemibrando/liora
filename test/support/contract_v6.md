@@ -131,6 +131,14 @@ class NewChild { NewChild({…, bool ageNoteSeen = false}); }                 //
   Once `true`, no `update` stores `false` (also not an explicit `copyWith(ageNoteSeen: false)`).
 - **Year list:** the screen takes "today" from `Clock.now()` **in device local time**
   (`toLocal()`), so 31 Dec 23:30 local still lists that year first (Y3).
+  **Y3 CI step** (CTO, LIO-93; a separate CI step, never started from inside a test):
+  `TZ=America/Sao_Paulo LIORA_Y3_FIXED_TZ=1 flutter test test/screens/age_note_test.dart --plain-name "<y3PlainName>"`
+  where `<y3PlainName>` is the constant in `test/support/v8.dart`
+  (`Y3 screen: year list at 31 Dec 23:30 local starts at that year`).
+- **No route back to screen 3 for a saved child** (CTO, LIO-93, N13): in phase 1 the system back
+  button on child home after Continue does not open Add child (that would get around the
+  parental gate). A saved child is changed only on Edit (screen 10). Add child reads the stored
+  `ageNoteSeen` of the profile it fills (the migrated v1 profile).
 - **Widget keys:** `age-note` (v8-design §1), directly under `birthday-field`; **(added)**
   `profile-edit-save` (Save on Edit) and `profile-edit-back` (leave Edit without saving).
   Edit uses the same `BirthdayField` keys as Add child (`birthday-day|month|year`, options
@@ -142,3 +150,11 @@ class NewChild { NewChild({…, bool ageNoteSeen = false}); }                 //
   (`{name}`), `add.ageNote.underNoName`. Band sentence: `add.ageOne` / `add.ageOther`.
 - **Progress (P1):** the class-count title is `progress.week`. The count tests in
   `test/play/play_rules_test.dart` are unchanged.
+
+### CTO decisions on the v8 tests (LIO-92 review, recorded on LIO-93)
+- **Approved:** `NewChild(ageNoteSeen:)`, `copyWith(ageNoteSeen:)`, the keys `profile-edit-save`
+  and `profile-edit-back`, and the strict N12 reading: a stored `true` is kept even when a save
+  passes `false`.
+- **Age line** ("Lia is 1 year old."): stays neutral until Mei confirms on LIO-88.
+- **LIO-65 count interface:** `classesThisWeek` with `WeekStart.last7Days` stays.
+- **Held, not blocking:** the key-completeness check for the `add.ageNote.*` keys waits for LIO-88.

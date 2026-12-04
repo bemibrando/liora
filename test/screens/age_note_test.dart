@@ -380,16 +380,26 @@ void main() {
       await unmount(tester);
     });
 
+    // CTO (LIO-93): phase 1 has no route back to screen 3 for a saved child.
+    // A saved child is changed on Edit (screen 10, N3 on Edit above).
     group('N13: Add child uses the stored flag of the profile it is editing', () {
-      testWidgets('an unsaved profile is false: the migrated v1 profile shows the note on Add child',
-          (tester) async {
-        final s = await pumpShell(tester, doc: v1Doc(language: 'en'));
+      /// The Add-child entry point for a profile already in the file (the
+      /// migrated v1 profile, which waits for details): the app opens on
+      /// screen 3 for it.
+      Future<Shell> pumpAddChildFor(WidgetTester tester, Map<String, dynamic> doc) async {
+        final s = await pumpShell(tester, doc: doc);
         await quiet(tester, s.clips);
         if (find.byKey(const Key('welcome-lang-en')).evaluate().isNotEmpty) {
           await tapKey(tester, 'welcome-lang-en');
           await quiet(tester, s.clips);
         }
-        expect(find.byKey(const Key('addchild-save')), findsOneWidget);
+        expect(find.byKey(const Key('addchild-save')), findsOneWidget, reason: 'the app opens on screen 3');
+        return s;
+      }
+
+      testWidgets('an unsaved profile is false: the migrated v1 profile shows the note on Add child',
+          (tester) async {
+        final s = await pumpAddChildFor(tester, v1Doc(language: 'en'));
         await fillAddChild(tester, s);
         expectNoteShown(tester, en, name: 'Lia', where: 'migrated profile, not saved yet');
         await continueAddChild(tester, s);
@@ -399,35 +409,49 @@ void main() {
         await unmount(tester);
       });
 
-      testWidgets('first launch: Continue with under 1½, go back to screen 3 for the same child: '
-          'no note, only the band sentence, nothing announced', (tester) async {
+      testWidgets('(a) after Continue, the system back button on child home does not open screen 3',
+          (tester) async {
         final s = await pumpAddChild(tester);
         await fillAddChild(tester, s);
         await continueAddChild(tester, s);
-        final id = (await s.store.list()).single.id;
-        expect(stored(s, id)['ageNoteSeen'], isTrue);
+        expect(find.byKey(const Key('home-start-card')), findsOneWidget, reason: 'on child home');
 
-        tester.takeAnnouncements();
         await tester.binding.handlePopRoute(); // the system back button
         await settle(tester);
         await quiet(tester, s.clips);
-        expect(find.byKey(const Key('addchild-save')), findsOneWidget, reason: 'back on screen 3');
-        expectNoNote(tester, en, where: 'screen 3 again');
+        expect(find.byKey(const Key('addchild-save')), findsNothing,
+            reason: 'back from child home never reaches Add child (it would skip the parental gate)');
+        expect(await s.store.list(), hasLength(1));
+        await unmount(tester);
+      });
+
+      testWidgets('(b) screen 3 for a stored profile with ageNoteSeen true and under 1½: no note, '
+          'only the band sentence, no live region, nothing announced', (tester) async {
+        // The migrated v1 profile, already in the file with a stored true and
+        // an under-1½ birthday.
+        final f = FakeStoreFiles({progressFile: encodeJson(v1Doc(language: 'en'))});
+        await openStore(f).list(); // migrates to v2 and writes it
+        final doc = f.json(progressFile);
+        final id = (doc['profiles'] as Map<String, dynamic>).keys.single;
+        (doc['profiles'][id] as Map<String, dynamic>)
+          ..['ageNoteSeen'] = true
+          ..['birthday'] = {'y': liaBirthday.$3, 'm': liaBirthday.$2, 'd': liaBirthday.$1};
+        expect(doc['profiles'][id]['needsDetails'], isTrue, reason: 'set-up: still waits for details');
+
+        final s = await pumpAddChildFor(tester, doc);
+        tester.takeAnnouncements();
+        await fillAddChild(tester, s);
+        expectNoNote(tester, en, where: 'stored true, under 1½');
         expect(anyTextMatches(tester, toddlerSentence(en, 'Lia')), isTrue,
             reason: 'the band sentence: ${allTexts(tester)}');
-        expect(tester.takeAnnouncements(), isEmpty, reason: 'nothing is announced on re-entry');
+        expect(tester.takeAnnouncements(), isEmpty, reason: 'nothing is announced');
 
         await continueAddChild(tester, s);
-        expect(await s.store.list(), hasLength(1), reason: 'the same child, not a second one');
+        final lia = (await s.store.list()).single;
+        expect(lia.id, id, reason: 'the same profile, not a second one');
         expect(stored(s, id)['ageNoteSeen'], isTrue);
         await unmount(tester);
-      },
-          skip: true, // Open question to the CTO (LIO-92): in phase 1 the screen
-          // after Continue is the child's home (screen 4 is phase 2). How does
-          // the parent get back to screen 3 for the same child: the system
-          // back button (as written here), or a back control on screen 4? The
-          // test runs as soon as the path is confirmed.
-      );
+      });
     });
   });
 
@@ -624,7 +648,8 @@ void main() {
     });
 
     testWidgets(y3PlainName, (tester) async {
-      // Run again by birthday_years_test.dart with TZ=America/Sao_Paulo.
+      // A separate CI step runs it again with TZ=America/Sao_Paulo (the
+      // command is in test/support/contract_v6.md).
       final at = DateTime(2026, 12, 31, 23, 30); // device local time
       if (Platform.environment[y3EnvFlag] == '1') {
         expect(at.timeZoneOffset, const Duration(hours: -3),
