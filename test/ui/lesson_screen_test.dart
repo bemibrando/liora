@@ -84,7 +84,7 @@ Future<void> _playUntil(WidgetTester tester, _Harness h, bool Function() done,
       final size = tester.view.physicalSize;
       final shapes = _shapeRects(tester);
       final points = [
-        const Offset(6, 6), // top-left corner, where the parent hotspot lives
+        const Offset(6, 6), // top-left corner, where the old LIO-7 hotspot was
         Offset(size.width - 6, size.height - 6),
         size.center(Offset.zero),
         Offset(size.width - 6, 6),
@@ -97,24 +97,6 @@ Future<void> _playUntil(WidgetTester tester, _Harness h, bool Function() done,
   }
   fail('lesson did not reach the expected point');
 }
-
-ProgressDoc _onL2() => ProgressDoc.fromJson({
-      'schemaVersion': 1,
-      'deviceId': '00000000000000000000000000000002',
-      'settings': {'language': 'en'},
-      'profiles': {
-        'default': {
-          'lessons': {
-            'L1': {
-              'setup': {'color1': 'red', 'shape1': 'circle'},
-              'setupSeed': 1,
-              'sessionsCompleted': 2,
-            },
-          },
-          'events': <Object>[],
-        },
-      },
-    });
 
 void main() {
   for (final entry in testScreens.entries) {
@@ -182,48 +164,23 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  group('parental gate (hidden parent menu)', () {
-    Future<void> hold(WidgetTester tester, Finder f, Duration d) async {
-      final g = await tester.startGesture(tester.getCenter(f));
-      await tester.pump(d);
-      await tester.pump(const Duration(milliseconds: 100));
-      await g.up();
-      await _settle(tester);
-    }
-
-    testWidgets('a tap or a 1 s hold does not open the menu', (tester) async {
-      final h = await _pumpLesson(tester);
-      await _quiet(tester, h.voice);
-      await tester.tap(find.byKey(const Key('parent-hotspot')));
-      await _settle(tester);
-      expect(find.byKey(const Key('reset-progress')), findsNothing);
-      await hold(tester, find.byKey(const Key('parent-hotspot')),
-          const Duration(seconds: 1));
-      expect(find.byKey(const Key('reset-progress')), findsNothing);
-      await tester.pumpWidget(const SizedBox());
-    });
-
-    testWidgets('a 3 s hold opens it without advancing the lesson; holding '
-        'reset returns progress to L1', (tester) async {
-      final h = await _pumpLesson(tester, initial: _onL2());
-      await _playUntil(tester, h, () => h.contentLines.length >= 2 && !h.voice.isSpeaking);
-      // L2 differs from the saved L1 setup.
-      expect(h.contentLines.first.color, isNot('red'));
-      final linesBefore = h.contentLines.length;
-      final shapesBefore = _shapeRects(tester).length;
-
-      await hold(tester, find.byKey(const Key('parent-hotspot')),
-          const Duration(seconds: 3));
-      expect(find.byKey(const Key('reset-progress')), findsOneWidget);
-      expect(h.contentLines.length, linesBefore);
-      expect(_shapeRects(tester).length, shapesBefore);
-
-      await hold(tester, find.byKey(const Key('reset-progress')),
-          const Duration(seconds: 3));
-      expect(await h.progress.currentLesson(), 'L1');
-      final lessons = (await h.store.load()).toJson()['profiles']['default']['lessons'] as Map;
-      expect((lessons['L1'] as Map?)?['sessionsCompleted'] ?? 0, 0);
-      await tester.pumpWidget(const SizedBox());
-    });
+  // LIO-65 item 4: the LIO-7 gate (3 s hold on a hidden top-left hotspot,
+  // then a reset menu) is replaced by the v6 gate (hold the 40 pt ⚙ for 2 s,
+  // then a number in words; test/screens/gate_screen_test.dart). The two
+  // LIO-11 tests of the old gate are retired; this one checks it is gone.
+  testWidgets('the old LIO-7 gate is gone: no hidden hotspot, no reset menu after a 3 s '
+      'hold in the corner, and the lesson does not move', (tester) async {
+    final h = await _pumpLesson(tester);
+    await _playUntil(tester, h, () => h.contentLines.length >= 2 && !h.voice.isSpeaking);
+    expect(find.byKey(const Key('parent-hotspot')), findsNothing);
+    final linesBefore = h.contentLines.length;
+    final g = await tester.startGesture(const Offset(6, 6));
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pump(const Duration(milliseconds: 100));
+    await g.up();
+    await _settle(tester);
+    expect(find.byKey(const Key('reset-progress')), findsNothing);
+    expect(h.contentLines.length, linesBefore);
+    await tester.pumpWidget(const SizedBox());
   });
 }

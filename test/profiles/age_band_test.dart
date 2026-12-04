@@ -30,12 +30,25 @@ void main() {
       expect(band(2018, 12, 5, today), AgeBand.early); // 7 y 11 m
     });
 
+    // Board decision LIO-68 (D-2026-12-04-A/B): under 1½ is allowed and is
+    // Toddler; over 8 is allowed, with no cap, and stays Early school. Clear
+    // ages only: the exact "over 8" boundary is still open (CTO, 4 Dec).
     test('under 1.5 is clamped to toddler, over 8 to early (never blocked)', () {
       expect(band(2026, 6, 1, today), AgeBand.toddler); // 6 months
-      expect(band(2025, 7, 1, today), AgeBand.toddler); // 1 y 5 m
+      expect(band(2025, 9, 1, today), AgeBand.toddler); // 1 y 3 m
       expect(band(2026, 12, 4, today), AgeBand.toddler); // born today
-      expect(band(2018, 1, 1, today), AgeBand.early); // 8 y 11 m
-      expect(band(2014, 1, 1, today), AgeBand.early); // 12 y
+      expect(band(2015, 6, 1, today), AgeBand.early); // 11 y
+      expect(band(2016, 6, 1, today), AgeBand.early); // 10 y
+      expect(band(2014, 6, 1, today), AgeBand.early); // 12 y
+    });
+
+    test('clear ages 1, 10 and 12 on any day of the year', () {
+      for (var m = 1; m <= 12; m++) {
+        final t = DateTime(2026, m, 15);
+        expect(band(t.year - 1, m, 1, t), AgeBand.toddler, reason: 'age 1 on $t');
+        expect(band(t.year - 10, m, 1, t), AgeBand.early, reason: 'age 10 on $t');
+        expect(band(t.year - 12, m, 1, t), AgeBand.early, reason: 'age 12 on $t');
+      }
     });
 
     test('it is recalculated from the birthday: the same child moves up', () {
