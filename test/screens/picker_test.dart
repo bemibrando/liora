@@ -73,6 +73,34 @@ void main() {
     await unmount(tester);
   });
 
+  /// The scrolling area around the tiles, or null when the picker does not
+  /// scroll.
+  Finder scrollAround(Finder tile) => find.ancestor(of: tile, matching: find.byType(Scrollable));
+
+  /// Brings the tile fully on screen first: on a phone with 4–10 children
+  /// the picker scrolls (preview v6: 200 + 5 rows × 112 + 4 × 28 + 40 = 912
+  /// > 844, `overflow:auto`). Returns its rect on screen, and its rect in the
+  /// scrolled content so tiles seen at different scroll positions can be
+  /// compared.
+  Future<(Rect, Rect)> tileRect(WidgetTester tester, String key) async {
+    final f = find.byKey(Key(key));
+    final anyScroll = find.byType(Scrollable);
+    if (f.evaluate().isEmpty && anyScroll.evaluate().isNotEmpty) {
+      await tester.scrollUntilVisible(f, 100, scrollable: anyScroll.first); // lazy grid
+    }
+    expect(f, findsOneWidget, reason: key);
+    await tester.ensureVisible(f);
+    await settle(tester, 3);
+    final onScreen = tester.getRect(f);
+    var scrolled = Offset.zero;
+    final sc = scrollAround(f);
+    if (sc.evaluate().isNotEmpty) {
+      final p = tester.state<ScrollableState>(sc.first).position;
+      scrolled = p.axis == Axis.vertical ? Offset(0, p.pixels) : Offset(p.pixels, 0);
+    }
+    return (onScreen, onScreen.shift(scrolled));
+  }
+
   group('sizes (fixed numbers from the preview)', () {
     for (final e in v6Screens.entries) {
       for (final band in AgeBand.values) {
@@ -87,7 +115,25 @@ void main() {
             final s = await pumpShell(tester, doc: v2Doc(kids), size: e.value);
             await quiet(tester, s.clips);
             final few = n <= 3;
-            final rects = [for (final k in kids) rectOf(tester, 'picker-child-${k.id}')];
+
+            // As the picker opens (before any scrolling).
+            final spk = rectOf(tester, 'picker-speaker');
+            final wantSpk = bandMin(band) > roundChildButtonFloor ? bandMin(band) : roundChildButtonFloor;
+            expect(shortSide(spk), moreOrLessEquals(wantSpk, epsilon: 0.5), reason: 'speaker');
+            final sc = scrollAround(find.byKey(Key('picker-child-${kids.first.id}')));
+            expectChildTargets(tester, band,
+                where: 'picker', viewport: sc.evaluate().isEmpty ? null : tester.getRect(sc.first));
+
+            // Each tile, measured whole and fully on screen.
+            final screen = Offset.zero & e.value;
+            final rects = <Rect>[];
+            for (final k in kids) {
+              final (onScreen, inContent) = await tileRect(tester, 'picker-child-${k.id}');
+              expect(screen.inflate(0.5).contains(onScreen.topLeft) &&
+                      screen.inflate(0.5).contains(onScreen.bottomRight),
+                  isTrue, reason: '${k.id} on screen: $onScreen');
+              rects.add(inContent);
+            }
             final want = few
                 ? (isTablet(e.value) ? 210.0 : 170.0)
                 : (isTablet(e.value) ? 140.0 : (bandMin(band) > 112 ? bandMin(band) : 112.0));
@@ -102,10 +148,6 @@ void main() {
                     reason: 'tiles $i and $j at least $pickerGap apart');
               }
             }
-            final spk = rectOf(tester, 'picker-speaker');
-            final wantSpk = bandMin(band) > roundChildButtonFloor ? bandMin(band) : roundChildButtonFloor;
-            expect(shortSide(spk), moreOrLessEquals(wantSpk, epsilon: 0.5), reason: 'speaker');
-            expectChildTargets(tester, band, where: 'picker');
             await unmount(tester);
           });
         }

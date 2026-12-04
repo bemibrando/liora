@@ -168,19 +168,31 @@ void main() {
   // then a reset menu) is replaced by the v6 gate (hold the 40 pt ⚙ for 2 s,
   // then a number in words; test/screens/gate_screen_test.dart). The two
   // LIO-11 tests of the old gate are retired; this one checks it is gone.
-  testWidgets('the old LIO-7 gate is gone: no hidden hotspot, no reset menu after a 3 s '
-      'hold in the corner, and the lesson does not move', (tester) async {
+  // With no hotspot, the press-and-release in the corner reaches the lesson's
+  // tap-anywhere handler and may count as one tap (LIO-97), so the lesson may
+  // move on by a step. What must hold: no menu, no gate, and the lesson is not
+  // paused (the next tap still moves it on).
+  testWidgets('the old LIO-7 gate is gone: no hidden hotspot, no reset menu or gate after '
+      'a 3 s hold in the corner, and the lesson is not paused', (tester) async {
     final h = await _pumpLesson(tester);
     await _playUntil(tester, h, () => h.contentLines.length >= 2 && !h.voice.isSpeaking);
     expect(find.byKey(const Key('parent-hotspot')), findsNothing);
-    final linesBefore = h.contentLines.length;
     final g = await tester.startGesture(const Offset(6, 6));
     await tester.pump(const Duration(seconds: 3));
     await tester.pump(const Duration(milliseconds: 100));
     await g.up();
     await _settle(tester);
     expect(find.byKey(const Key('reset-progress')), findsNothing);
-    expect(h.contentLines.length, linesBefore);
+    expect(find.byKey(const Key('close-menu')), findsNothing, reason: 'no LIO-7 parent menu');
+    expect(find.byKey(const Key('gate-key-0')), findsNothing, reason: 'no gate');
+
+    await _quiet(tester, h.voice);
+    final linesAfterHold = h.contentLines.length;
+    await tester.tapAt(tester.view.physicalSize.center(Offset.zero));
+    await _settle(tester);
+    expect(h.contentLines.length, greaterThan(linesAfterHold),
+        reason: 'the lesson is not paused: a tap still moves it on');
+    await _quiet(tester, h.voice);
     await tester.pumpWidget(const SizedBox());
   });
 }
