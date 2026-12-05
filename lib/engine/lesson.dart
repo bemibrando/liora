@@ -28,10 +28,19 @@ class LessonDef {
     required this.params,
     required this.setup,
     required this.steps,
+    this.engine = session,
   });
+
+  /// Played by `SessionRunner` from [steps] (L1, L2).
+  static const session = 'session';
+
+  /// Played by its own class screen, which reads the steps itself (L0, ADR-003).
+  /// [steps] is empty for these lessons.
+  static const classEngine = 'class';
 
   final String id;
   final int sessions;
+  final String engine;
   final Map<String, Object?> params;
   final Map<String, SlotDef> setup; // in file order
   final List<StepDef> steps;

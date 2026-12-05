@@ -1,0 +1,16 @@
+{
+  "id": "L0",
+  "sessions": 2,
+  "engine": "class",
+  "steps": [
+    { "kind": "music",       "music": "music.open",                 "left": "off",     "right": "off" },
+    { "kind": "color",       "color": "red",   "clip": "col.red",    "left": "nothing", "right": "next" },
+    { "kind": "shape",       "shape": "circle", "clip": "shp.circle", "left": "back",    "right": "next" },
+    { "kind": "count",       "shape": "circle", "countTo": 3,         "left": "off",     "right": "off" },
+    { "kind": "color",       "color": "red",   "clip": "col.red",    "left": "nothing", "right": "next" },
+    { "kind": "shape",       "shape": "circle", "clip": "shp.circle", "left": "back",    "right": "next" },
+    { "kind": "count",       "shape": "circle", "countTo": 3,         "left": "off",     "right": "off" },
+    { "kind": "celebration",                                          "left": "off",     "right": "off" },
+    { "kind": "calendar",    "clip": "cal.today", "music": "music.close", "left": "off", "right": "off" }
+  ]
+}

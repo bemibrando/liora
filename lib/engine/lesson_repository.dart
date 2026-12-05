@@ -90,6 +90,15 @@ class LessonRepository {
     final sessions = j['sessions'];
     if (sessions is! int || sessions < 1) bad('"sessions" must be a positive number');
 
+    final engine = j['engine'] ?? LessonDef.session;
+    if (engine == LessonDef.classEngine) {
+      if (j['steps'] is! List || (j['steps'] as List).isEmpty) bad('"steps" must be a non-empty list');
+      return LessonDef(
+          id: id, sessions: sessions, params: const {}, setup: const {}, steps: const [],
+          engine: LessonDef.classEngine);
+    }
+    if (engine != LessonDef.session) bad('unknown engine "$engine"');
+
     final setup = <String, SlotDef>{};
     for (final e in (_map(j['setup']) ?? const <String, dynamic>{}).entries) {
       final s = _map(e.value) ?? bad('setup "${e.key}" must be an object');

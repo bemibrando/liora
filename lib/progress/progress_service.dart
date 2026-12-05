@@ -24,6 +24,20 @@ class ActiveSession {
   final int sessionNumber;
 }
 
+/// Help and back taps on one step of a class (by step number), saved with
+/// the completed class (AC-L0-5, AC-L0-8).
+class StepCounts {
+  const StepCounts({this.idleHelpCount = 0, this.backTapCount = 0});
+  final int idleHelpCount;
+  final int backTapCount;
+
+  Map<String, int> toJson() => {'idleHelpCount': idleHelpCount, 'backTapCount': backTapCount};
+}
+
+/// `YYYY-MM-DD` of a local date.
+String dayKey(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
 /// Progression by completed sessions, never by days (ADR-001 §7).
 class ProgressService {
   ProgressService(
@@ -39,6 +53,9 @@ class ProgressService {
   final Clock _clock;
   final LessonRepository _lessons;
   final Random _random;
+
+  /// Rest between two classes (board, l0-engineering-plan rev 2).
+  static const restBetweenClasses = Duration(hours: 1);
 
   /// Used until a language is chosen in the parent menu.
   final String defaultLanguage;
@@ -74,16 +91,47 @@ class ProgressService {
     return ActiveSession(lessonId: id, setup: setup, sessionNumber: doc.sessionsCompleted(id) + 1);
   }
 
-  /// Counts the session started last. Called when the celebration starts.
-  Future<void> completeSession() async {
+  /// Counts the session started last, in one save. A class (L0) passes the
+  /// day of its sticker and its per-step counts, so the class counts in the
+  /// same write that places the sticker.
+  Future<void> completeSession({DateTime? stickerDay, Map<int, StepCounts>? steps}) async {
     final doc = await _store.load();
     final id = _activeLessonId ?? await _currentLesson(doc);
     _activeLessonId = null;
-    doc.addCompletedSession(id, _clock.now());
+    doc.addCompletedSession(id, _clock.now(),
+        sticker: stickerDay == null ? null : dayKey(stickerDay),
+        steps: steps == null
+            ? null
+            : {
+                for (final e in (steps.entries.toList()..sort((a, b) => a.key.compareTo(b.key))))
+                  '${e.key}': e.value.toJson()
+              });
     await _store.save(doc);
   }
 
-  /// Back to L1 with nothing completed and a new setup next time.
+  /// When Start is free again, or null if it is free now. Start rests for
+  /// [restBetweenClasses] after a completed class. If the device clock was
+  /// set back, the rest restarts from the earlier time and is saved, so Start
+  /// is never locked for more than [restBetweenClasses] of clock time.
+  Future<DateTime?> restUntil() async {
+    final doc = await _store.load();
+    final from = doc.restFrom;
+    if (from == null) return null;
+    final now = _clock.now();
+    if (now.isBefore(from)) {
+      doc.restFrom = now;
+      await _store.save(doc);
+      return now.add(restBetweenClasses);
+    }
+    final until = from.add(restBetweenClasses);
+    return now.isBefore(until) ? until : null;
+  }
+
+  /// Days that have a sticker, as `YYYY-MM-DD` (local dates).
+  Future<Set<String>> stickerDays() async => (await _store.load()).stickerDays.toSet();
+
+  /// Back to the first lesson (L0) with nothing completed, no stickers, no
+  /// rest, and a new setup next time.
   Future<void> reset() async {
     final doc = await _store.load();
     doc.resetProfile();

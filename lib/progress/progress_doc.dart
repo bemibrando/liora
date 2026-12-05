@@ -64,8 +64,12 @@ class ProgressDoc {
     l['sessionsCompleted'] ??= 0;
   }
 
-  /// Counts a completed session and records an append-only event.
-  void addCompletedSession(String lessonId, DateTime at) {
+  /// Counts a completed session and records an append-only event. A class
+  /// (L0) also records its sticker day (`YYYY-MM-DD`) and per-step counts
+  /// (`{"1": {"idleHelpCount": n, "backTapCount": n}, …}`). It also starts
+  /// the rest before the next class.
+  void addCompletedSession(String lessonId, DateTime at,
+      {String? sticker, Map<String, Map<String, int>>? steps}) {
     final l = _lessons.putIfAbsent(lessonId, () => <String, dynamic>{}) as Map<String, dynamic>;
     l['sessionsCompleted'] = sessionsCompleted(lessonId) + 1;
     (_profile['events'] as List).add({
@@ -73,8 +77,26 @@ class ProgressDoc {
       'type': 'sessionCompleted',
       'lessonId': lessonId,
       'at': at.toUtc().toIso8601String(),
+      'sticker': ?sticker,
+      'steps': ?steps,
     });
+    restFrom = at;
   }
+
+  /// When the rest before the next class began: the last completed class,
+  /// or an earlier time if the device clock was set back since.
+  DateTime? get restFrom {
+    final v = _profile['restFrom'];
+    return v is String ? DateTime.tryParse(v) : null;
+  }
+
+  set restFrom(DateTime? at) => _profile['restFrom'] = at?.toUtc().toIso8601String();
+
+  /// Every sticker day saved by a completed class, oldest first.
+  List<String> get stickerDays => [
+        for (final e in _profile['events'] as List)
+          if (e is Map && e['sticker'] is String) e['sticker'] as String
+      ];
 
   /// Back to the start: no lessons, no events. Settings are kept.
   void resetProfile() =>

@@ -4,7 +4,9 @@ A free, ad-free learning app for children aged 1.5 to 8, in Brazilian Portuguese
 
 Built for children who can't read yet: voice first, big tap targets, no timers, no lives, no failure screens. It works fully offline, all voice clips are bundled in the app, and it has no ads, analytics, tracking or network access, and collects no personal data.
 
-Lessons are data files in `assets/`, so new lessons need no new code. This version contains Lessons 1 and 2. Design decisions are in [`docs/adr`](docs/adr).
+Lessons are data files in `assets/`, so new lessons need no new code ([content format](docs/content-format.md)). Every child starts with Lesson 0 (9 steps: red, a circle, count to 3, twice; a celebration and a sticker calendar), then Lessons 1 and 2. Design decisions are in [`docs/adr`](docs/adr).
+
+The home screen is a temporary plain Start until the v6 child home is built. Hold its top-left corner for 3 s to open the parent menu (language, hold-to-reset), for example to replay Lesson 0 without the 1-hour rest.
 
 ## Build
 

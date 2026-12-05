@@ -9,7 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'audio/audio.dart';
 import 'engine/engine.dart';
 import 'progress/progress.dart';
-import 'ui/ui.dart';
+import 'ui/temp_home.dart';
 
 const supportedLanguages = ['pt-BR', 'en', 'ja'];
 
@@ -41,14 +41,16 @@ Future<Widget> buildApp() async {
     debugPrint('audio session: $e');
   }
   await voice.setLanguage(await progress.language());
-  return LioraApp(lessons: lessons, progress: progress, voice: voice);
+  return LioraApp(lessons: lessons, progress: progress, voice: voice, clips: JustAudioClipOut());
 }
 
 class LioraApp extends StatelessWidget {
-  const LioraApp({super.key, required this.lessons, required this.progress, required this.voice});
+  const LioraApp(
+      {super.key, required this.lessons, required this.progress, required this.voice, required this.clips});
   final LessonRepository lessons;
   final ProgressService progress;
   final JustAudioVoiceOut voice;
+  final ClipOut clips;
 
   @override
   Widget build(BuildContext context) => WidgetsApp(
@@ -58,10 +60,12 @@ class LioraApp extends StatelessWidget {
         textStyle: const TextStyle(color: Color(0xFF263238)),
         pageRouteBuilder: <T>(RouteSettings settings, WidgetBuilder builder) =>
             PageRouteBuilder<T>(settings: settings, pageBuilder: (context, _, _) => builder(context)),
-        home: LessonScreen(
+        // Temporary plain home until Teo's v6 child home (LIO-59) replaces it.
+        home: TempHome(
           lessons: lessons,
           progress: progress,
           voice: voice,
+          clips: clips,
           onLanguageChanged: voice.setLanguage,
         ),
       );
