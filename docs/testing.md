@@ -24,7 +24,9 @@ TZ=Asia/Tokyo flutter test test/play/play_rules_test.dart
 # No dev stub in store builds (ADR-003 §2): builds lib/main_dev.dart and lib/main.dart
 # with the same release flags and searches every lib/*/libapp.so for LIORA_DEV_STUB.
 # The marker must be found in the dev build (positive control) and not in the release build.
-tool/check_no_dev_stub.sh
+# Needs the Android SDK (ANDROID_HOME) like any APK build. The script isn't marked
+# executable in git, so start it with bash.
+bash tool/check_no_dev_stub.sh
 ```
 
 ## Layout
