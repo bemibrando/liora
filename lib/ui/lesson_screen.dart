@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/widgets.dart';
@@ -12,11 +11,11 @@ import '../engine/session_runner.dart';
 import '../layout/placement_engine.dart';
 import '../progress/progress_service.dart';
 import 'celebration.dart';
-import 'parent_menu.dart';
 import 'shape_painter.dart';
 
-/// The whole child-facing app: plays the current lesson session. Any tap
-/// anywhere is input. A 3 s hold on the top-left corner opens the parent menu.
+/// Plays the current lesson session for one child. Any tap anywhere is
+/// input. The way to the grown-ups is the ⚙ and the v6 gate on the child
+/// screens (ADR-003 §3); the class has no gate of its own.
 class LessonScreen extends StatefulWidget {
   const LessonScreen({
     super.key,
@@ -24,7 +23,6 @@ class LessonScreen extends StatefulWidget {
     required this.progress,
     required this.voice,
     this.random,
-    this.onLanguageChanged,
   });
 
   final LessonRepository lessons;
@@ -32,16 +30,12 @@ class LessonScreen extends StatefulWidget {
   final VoiceOut voice;
   final Random? random;
 
-  /// Called after the parent picks a language (the app switches voice clips).
-  final Future<void> Function(String lang)? onLanguageChanged;
-
   @override
   State<LessonScreen> createState() => _LessonScreenState();
 }
 
 class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver {
   static const _background = Color(0xFFFFF8EC);
-  static const _hotspotSize = 80.0;
 
   late final Random _random = widget.random ?? Random();
   SessionRunner? _runner;
@@ -52,11 +46,6 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
   bool _disposed = false;
   bool _appPaused = false;
 
-  bool _menuOpen = false;
-  bool _resetDone = false;
-  String _language = 'en';
-  Map<String, String> _strings = const {};
-
   final _ripples = <(int, Offset)>[];
   int _rippleId = 0;
 
@@ -64,7 +53,6 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _loadLanguage();
     _startSession();
   }
 
@@ -91,7 +79,7 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
       _appPaused = false;
       if (r != null && r.state.value.completed && !r.state.value.isSpeaking) {
         _startSession(); // the finished session stays finished; play the next one
-      } else if (!_menuOpen) {
+      } else {
         r?.resume();
       }
     } else if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
@@ -125,7 +113,7 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
       _runner = runner;
     });
     runner.start();
-    if (_menuOpen || _appPaused) runner.pause();
+    if (_appPaused) runner.pause();
   }
 
   void _dropRunner() {
@@ -142,61 +130,8 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
   }
 
   void _onTap(TapUpDetails d) {
-    if (_menuOpen) return;
     _runner?.tap();
     setState(() => _ripples.add((_rippleId++, d.localPosition)));
-  }
-
-  // --- parent menu ---
-
-  Future<void> _loadLanguage() async {
-    final lang = await widget.progress.language();
-    await _loadStrings(lang);
-  }
-
-  Future<void> _loadStrings(String lang) async {
-    Map<String, String> strings = const {};
-    try {
-      final json = jsonDecode(await widget.lessons.read('assets/i18n/$lang/ui.json')) as Map;
-      strings = json.cast<String, String>();
-    } catch (_) {
-      // The menu still works with language names only.
-    }
-    if (_disposed) return;
-    setState(() {
-      _language = lang;
-      _strings = strings;
-    });
-  }
-
-  void _openMenu() {
-    _runner?.pause();
-    setState(() {
-      _menuOpen = true;
-      _resetDone = false;
-    });
-  }
-
-  void _closeMenu() {
-    setState(() => _menuOpen = false);
-    if (!_appPaused) _runner?.resume();
-  }
-
-  Future<void> _chooseLanguage(String lang) async {
-    if (lang == _language) return;
-    await widget.progress.setLanguage(lang);
-    await widget.onLanguageChanged?.call(lang);
-    await _loadStrings(lang);
-    // Start the session again so every word is in the new language. An
-    // unfinished session does not count, and the lesson setup is kept.
-    if (!_disposed) await _startSession();
-  }
-
-  Future<void> _reset() async {
-    await widget.progress.reset();
-    if (_disposed) return;
-    setState(() => _resetDone = true);
-    await _startSession();
   }
 
   // --- drawing ---
@@ -257,28 +192,6 @@ class _LessonScreenState extends State<LessonScreen> with WidgetsBindingObserver
                   for (final c in const ['red', 'blue', 'yellow', 'green', 'purple', 'orange']) _color(c)
                 ],
                 seed: s.beatIndex,
-              ),
-            Positioned(
-              left: 0,
-              top: 0,
-              width: _hotspotSize,
-              height: _hotspotSize,
-              child: HoldDetector(
-                key: const Key('parent-hotspot'),
-                duration: const Duration(seconds: 3),
-                onHeld: _openMenu,
-              ),
-            ),
-            if (_menuOpen)
-              Positioned.fill(
-                child: ParentMenu(
-                  strings: _strings,
-                  language: _language,
-                  onLanguage: _chooseLanguage,
-                  onReset: _reset,
-                  onClose: _closeMenu,
-                  resetDone: _resetDone,
-                ),
               ),
           ],
         ),

@@ -30,3 +30,24 @@ flutter:
     - assets/audio/pt-BR/
     - assets/audio/ja/
     - assets/audio/sfx/
+    - assets/fonts/OFL-Baloo2.txt
+    - assets/fonts/OFL-Nunito.txt
+    - assets/fonts/OFL-MPLUSRounded1c.txt
+
+  # Bundled OFL fonts, named as in tokens.css (ADR-003 §5). The JA font is a
+  # build-time subset (tool/fonts/subset.py); never google_fonts.
+  fonts:
+    - family: Baloo 2
+      fonts:
+        - asset: assets/fonts/Baloo2[wght].ttf
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito[wght].ttf
+    - family: M PLUS Rounded 1c
+      fonts:
+        - asset: assets/fonts/MPLUSRounded1c-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/MPLUSRounded1c-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/MPLUSRounded1c-ExtraBold.ttf
+          weight: 800

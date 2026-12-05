@@ -1,8 +1,8 @@
 // Accessibility building blocks shared by every screen (ADR-003 §6).
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
 import '../theme/metrics.dart';
-import '../theme/tokens.dart';
 
 /// The phone's own reduce-motion setting: bounces, breathing and pulses
 /// become still pictures (spec v6 "Motion").
