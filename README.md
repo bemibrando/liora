@@ -16,6 +16,13 @@ flutter build apk --debug      # build/app/outputs/flutter-apk/app-debug.apk
 flutter build apk --release    # build/app/outputs/flutter-apk/app-release.apk
 ```
 
+There are two entry points (ADR-003 §2):
+
+- `lib/main.dart` is the store build. Phase 1 has no account backend, so it stops on Welcome's "No internet" screen.
+- `lib/main_dev.dart` is for internal test builds only. A stand-in for the account and voice pack lets testers reach every phase 1 screen. Build it with `flutter build apk --release -t lib/main_dev.dart`, and never upload it to a store. `tool/check_no_dev_stub.sh` checks that the stand-in isn't in `main.dart` builds.
+
+The screens outside the class are in `lib/screens` (the app root is `LioraShell`); every word they show comes from `assets/i18n/<lang>/{screens,voice,gate}.json`.
+
 Release builds are signed with a key from `android/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). That file and keystores are never committed. Without it, the release build uses the debug key.
 
 ## Run the tests
