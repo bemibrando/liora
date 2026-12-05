@@ -1,0 +1,97 @@
+/* Liora design tokens v2 (3 Dec 2026, LIO-70: names for UI values already in board-approved preview v6;
+   no value changed, no visual change). Copy into any preview or screen; do not invent new values. */
+:root {
+  /* Backgrounds: soft pastel gradients */
+  --bg-dream: linear-gradient(160deg, #EBDDFF 0%, #D9E4FF 50%, #C4ECFF 100%);
+  --bg-sunrise: linear-gradient(160deg, #FFF1C9 0%, #FFE0EC 100%);
+  --bg-meadow: linear-gradient(160deg, #D8F8EC 0%, #C9EEFF 100%);
+  --bg-night: linear-gradient(160deg, #4B2FA8 0%, #2A1A6B 100%); /* bedtime screen only */
+  --surface: #FFFFFF;
+  --surface-tint: #F6F0FF;       /* card inside a card, tab tracks */
+  --surface-calm: #FBF9FF;       /* grown-up screens: setup, gate, parent area page background */
+  --surface-tint-soft: #F9F6FF;  /* future day tiles in the sticker calendar */
+  --surface-off: #E4DEF2;        /* "off" (disabled) button, --ink-soft text on it 4.57:1, no lip */
+  --track-off: #D9D2EA;          /* toggle track when off; lip of the resting play button */
+
+  /* Brand */
+  --purple-500: #7B4DFF;          /* primary: buttons, active states */
+  --purple-700: #5A2FD6;          /* button lip, pressed */
+  --purple-100: #EDE5FF;
+  --sky-500: #45B3FF;
+  --sky-700: #1E8FE0;
+  --sun-400: #FFD23F;             /* rewards, stars, "next level" glow */
+  --sun-600: #F2A900;
+  --mint-500: #2FD3A0;            /* success, "you did it" */
+  --mint-700: #16A87C;
+  --peach-400: #FF9B85;           /* character blush, warm accents */
+  --pink-200: #FFD6E5;
+
+  /* Danger: PARENT AREA ONLY (destructive buttons, input error ring, error text).
+     Never on child screens, where it could be mistaken for --learn-red. */
+  --danger-600: #B3261E;          /* --on-brand on it 6.54:1; as text on white 6.54:1 */
+  --danger-800: #7A1712;          /* lip of the danger button */
+
+  /* Text */
+  --ink: #2E1A5C;                 /* all body text on light surfaces */
+  --ink-soft: #6B5A93;            /* secondary text (min 4.5:1 on white) */
+  --on-brand: #FFFFFF;            /* any size on purple-500, purple-700, bg-night;
+                                     on sky-700 / mint-700 only at 22px+ bold (contrast ~3:1) */
+
+  /* Learning colors: canonical, used ONLY for lesson content, never for UI chrome */
+  --learn-red: #E8322E;
+  --learn-blue: #2459E0;
+  --learn-yellow: #FFCC00;
+  --learn-neutral: #B9B0A4;       /* L0 "no colour yet" shapes (lesson content only) */
+
+  /* Brush: the thinnest mark allowed anywhere (measured at rendered size, 1x CSS px).
+     Every stroke, outline, border, divider, focus ring, progress track and the narrowest
+     part of any shape is at least --brush. Only these widths are allowed for lines. */
+  --brush: 4px;
+  --brush-2: 6px;   /* outlines on big illustrations, big icons (48px+) */
+  --brush-3: 8px;   /* hero outlines, path lines on the level map */
+
+  /* Shape */
+  --radius-card: 28px;
+  --radius-sheet: 36px;
+  --radius-pill: 999px;
+  --radius-tile: 22px;
+
+  /* Elevation: colored, soft, never grey-black */
+  --shadow-card: 0 14px 32px rgba(91, 47, 214, 0.16);
+  --shadow-float: 0 22px 44px rgba(91, 47, 214, 0.24);
+  --lip-purple: 0 6px 0 var(--purple-700);
+  --lip-sun: 0 6px 0 var(--sun-600);
+  --lip-mint: 0 6px 0 var(--mint-700);
+  --lip-sky: 0 6px 0 var(--sky-700);
+  --lip-danger: 0 6px 0 var(--danger-800);
+  --lip-rest: 0 6px 0 var(--track-off);   /* resting play button */
+
+  /* Overlays (translucent; ink = 46, 26, 92) */
+  --parent-icon-bg: rgba(255, 255, 255, 0.45);  /* the 40px parent ⚙ circle, low contrast on purpose */
+  --dim-rest: rgba(46, 26, 92, 0.16);           /* rest dim over child home */
+  --scrim-dialog: rgba(46, 26, 92, 0.42);       /* backdrop behind confirm sheets (e.g. Remove child) */
+
+  /* Type: rounded families, bundled locally (app is offline-first) */
+  --font-display: "Baloo 2", "M PLUS Rounded 1c", "Nunito", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-body: "Nunito", "M PLUS Rounded 1c", ui-rounded, system-ui, sans-serif;
+  --fs-hero: 64px;   /* big number / single word moments */
+  --fs-title: 32px;
+  --fs-label: 22px;  /* child-facing labels */
+  --fs-body: 17px;   /* parent area */
+  --fs-small: 14px;  /* parent area captions only */
+
+  /* Tap targets by age band */
+  --tap-toddler: 112px;
+  --tap-preschool: 88px;
+  --tap-early: 64px;
+
+  /* Spacing (8pt grid) */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px;
+
+  /* Motion */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+  --dur-tap: 120ms;
+  --dur-pop: 420ms;
+  --dur-celebrate: 1200ms;
+}

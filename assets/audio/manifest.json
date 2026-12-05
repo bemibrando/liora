@@ -1,5 +1,41 @@
 {
  "en": {
+  "animal.bear": {
+   "hash": "7b9f56b445e86e6a3c8212077d155af244bb66e9",
+   "source": "tts",
+   "text": "Bear",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "animal.cat": {
+   "hash": "cebe54c7626cb1cefaca5f7f5ea6c96b4a7a2882",
+   "source": "tts",
+   "text": "Cat",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "animal.fox": {
+   "hash": "dfcd3454bbea788a751a696c24d97009ca992d17",
+   "source": "tts",
+   "text": "Fox",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "animal.frog": {
+   "hash": "075e4feb426bf015748f54f429b4029b07aae404",
+   "source": "tts",
+   "text": "Frog",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "animal.owl": {
+   "hash": "05198a3d9b463abf689baf5458f7b6b486a285ba",
+   "source": "tts",
+   "text": "Owl",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "animal.rabbit": {
+   "hash": "29f716260a7733eb00cd1083b6e0d754c8d01ffc",
+   "source": "tts",
+   "text": "Rabbit",
+   "voice": "kokoro-82m/af_heart"
+  },
   "c_blue": {
    "hash": "4c9a82ce72ca2519f38d0af0abbb4cecb9fceca9",
    "source": "tts",
@@ -22,6 +58,36 @@
    "hash": "eae49c20fc179bb5100e1ed9ae437583e3084282",
    "source": "tts",
    "text": "Hooray! Well done!",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "gate.caption": {
+   "hash": "faaa00610e7df7f90285c182482020008273cce7",
+   "source": "tts",
+   "text": "This part is for grown-ups. Tap the house to go back and play!",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "home.back": {
+   "hash": "d934284730a4506d679e2b3f1816d45b03cc02dc",
+   "source": "tts",
+   "text": "Back to play",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "home.invite": {
+   "hash": "65dca6760c219948ecb918d1e71ad7be1e5f34aa",
+   "source": "tts",
+   "text": "Let’s start! Tap the big button.",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "home.rest": {
+   "hash": "11337bf7374a99459a5bfd0328bdc08169a94e38",
+   "source": "tts",
+   "text": "Shh… Start is sleeping. Let’s play again later!",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "home.start": {
+   "hash": "06a5f1cb48ab2f2bc8bc0904abce1ef2e6eb99bf",
+   "source": "tts",
+   "text": "Start!",
    "voice": "kokoro-82m/af_heart"
   },
   "invite": {
@@ -264,6 +330,12 @@
    "text": "three yellow triangles",
    "voice": "kokoro-82m/af_heart"
   },
+  "picker.who": {
+   "hash": "a85d7f1f2593c285fe9a3530d9666c190331f9e0",
+   "source": "tts",
+   "text": "Who’s playing?",
+   "voice": "kokoro-82m/af_heart"
+  },
   "reprompt": {
    "hash": "ca48039bbd96a61d60f167d366c2088a14b30fe6",
    "source": "tts",
@@ -287,9 +359,77 @@
    "source": "tts",
    "text": "triangle",
    "voice": "kokoro-82m/af_heart"
+  },
+  "welcome.intro": {
+   "hash": "5d6866a46677230055ac74099619a82a5824c301",
+   "source": "tts",
+   "text": "Welcome to Liora!",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "welcome.offline": {
+   "hash": "519d30856667f2f4178b4556ea1fc4e5e1c34248",
+   "source": "tts",
+   "text": "Let’s connect to the internet first. Ask a grown-up to help!",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "welcome.say.en": {
+   "hash": "e52e5e6cd50ef4de30d8a4fafbbfab41180cc200",
+   "source": "tts",
+   "text": "Welcome!",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "welcome.say.ja": {
+   "copyOf": "ja",
+   "hash": "4cd7d1ebd7d03519d814562651a2e68fc6daecd0",
+   "source": "tts",
+   "text": "ようこそ！",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "welcome.say.ptBR": {
+   "copyOf": "pt-BR",
+   "hash": "92150103b52c15677c5c3f7d1adb0243527c129f",
+   "source": "tts",
+   "text": "Bem-vindo!",
+   "voice": "kokoro-82m/pf_dora"
   }
  },
  "ja": {
+  "animal.bear": {
+   "hash": "2c2f9fdebfbc968f67ac98902af38109ac3c2a1e",
+   "source": "tts",
+   "text": "くま",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "animal.cat": {
+   "hash": "d1ca85a1f5c89c13dd5a935d47e11ad04939fe04",
+   "source": "tts",
+   "text": "ねこ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "animal.fox": {
+   "hash": "19ba624884b850e7ddb70ad8721c84f995cba238",
+   "source": "tts",
+   "text": "きつね",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "animal.frog": {
+   "hash": "f979a1270d31b2d6228169fe241ad5059a155b25",
+   "source": "tts",
+   "text": "かえる",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "animal.owl": {
+   "hash": "b503e3bb9027f9ca5e8f16ddd26d904c148d9be2",
+   "source": "tts",
+   "text": "ふくろう",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "animal.rabbit": {
+   "hash": "400fafd17f18e585d6d47ca58600e276dc68359e",
+   "source": "tts",
+   "text": "うさぎ",
+   "voice": "kokoro-82m/jf_alpha"
+  },
   "c_blue": {
    "hash": "2ecb71d9dc915a23ef84ae7bfb5261afd1a7b0eb",
    "source": "tts",
@@ -312,6 +452,36 @@
    "hash": "4de38996c99ff4c4de67548773c07d0fd03ef89a",
    "source": "tts",
    "text": "やったね！ よく できました！",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "gate.caption": {
+   "hash": "81f9be29b918d6112422fd0c20e901124f1746c1",
+   "source": "tts",
+   "text": "ここはおとなのばしょだよ。おうちのボタンをタッチして、あそびにもどろう！",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "home.back": {
+   "hash": "f89753bd0276962b2a9f824505f84f6ecdc1ed36",
+   "source": "tts",
+   "text": "あそびにもどる",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "home.invite": {
+   "hash": "35bb9f0af45919cc7e2953b6131d1c09243ed5bf",
+   "source": "tts",
+   "text": "はじめよう！おおきなボタンをタッチしてね。",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "home.rest": {
+   "hash": "2c439e5594342cca555c45752770ef7a0013b459",
+   "source": "tts",
+   "text": "しーっ… スタートはねんね中だよ。またあとで、あそぼうね！",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "home.start": {
+   "hash": "6910a68064386f4e79703036d008ee1574ef4628",
+   "source": "tts",
+   "text": "スタート！",
    "voice": "kokoro-82m/jf_alpha"
   },
   "invite": {
@@ -554,6 +724,12 @@
    "text": "きいろい さんかく みっつ",
    "voice": "kokoro-82m/jf_alpha"
   },
+  "picker.who": {
+   "hash": "3b1c9d23f449fd44cfbd64941e35927afb322aea",
+   "source": "tts",
+   "text": "だれがあそぶ？",
+   "voice": "kokoro-82m/jf_alpha"
+  },
   "reprompt": {
    "hash": "6b8893ad17a2a73c81b14b8cdc86a8ecc28f890a",
    "source": "tts",
@@ -577,9 +753,77 @@
    "source": "tts",
    "text": "さんかく",
    "voice": "kokoro-82m/jf_alpha"
+  },
+  "welcome.intro": {
+   "hash": "5e7576dd2cbd82bf8c1f79eef6f607a600fd5c19",
+   "source": "tts",
+   "text": "Lioraへようこそ！",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "welcome.offline": {
+   "hash": "d6c25388e4b3bdd73aff9068d028b45f3028473b",
+   "source": "tts",
+   "text": "まずインターネットにつなごう。おとなのひとに、おねがいしてね！",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "welcome.say.en": {
+   "copyOf": "en",
+   "hash": "e52e5e6cd50ef4de30d8a4fafbbfab41180cc200",
+   "source": "tts",
+   "text": "Welcome!",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "welcome.say.ja": {
+   "hash": "4cd7d1ebd7d03519d814562651a2e68fc6daecd0",
+   "source": "tts",
+   "text": "ようこそ！",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "welcome.say.ptBR": {
+   "copyOf": "pt-BR",
+   "hash": "92150103b52c15677c5c3f7d1adb0243527c129f",
+   "source": "tts",
+   "text": "Bem-vindo!",
+   "voice": "kokoro-82m/pf_dora"
   }
  },
  "pt-BR": {
+  "animal.bear": {
+   "hash": "9348ceb1c6c180061e9149eed3c758d6839cf728",
+   "source": "tts",
+   "text": "Urso",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "animal.cat": {
+   "hash": "ee4bb0ff03211cfd976fd2553682298c8c44b033",
+   "source": "tts",
+   "text": "Gato",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "animal.fox": {
+   "hash": "dc741dfde39fd8decc36038fb4e092233d40e4ce",
+   "source": "tts",
+   "text": "Raposa",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "animal.frog": {
+   "hash": "89942473e75c078395cdef7e13e34dde6bd6079f",
+   "source": "tts",
+   "text": "Sapo",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "animal.owl": {
+   "hash": "e66856a01597739ada10753978144bd7150db5e3",
+   "source": "tts",
+   "text": "Coruja",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "animal.rabbit": {
+   "hash": "c887baf84f5bb193aa70e0d256dcbf1d1b21b567",
+   "source": "tts",
+   "text": "Coelho",
+   "voice": "kokoro-82m/pf_dora"
+  },
   "c_blue": {
    "hash": "1768d39c5bb4a98329b02421d5cdd1466cfe6998",
    "source": "tts",
@@ -602,6 +846,36 @@
    "hash": "477233b27e5491ce9d1a80bb5828a45c67f5afec",
    "source": "tts",
    "text": "Eba! Muito bem!",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "gate.caption": {
+   "hash": "c6a716662489bc8b016cc011481e64ddb3bfac24",
+   "source": "tts",
+   "text": "Esta parte é para os adultos. Toque na casinha para voltar a brincar!",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "home.back": {
+   "hash": "c7c41cf474b0f4be2add77b0be06f09faa9fbae8",
+   "source": "tts",
+   "text": "Voltar a brincar",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "home.invite": {
+   "hash": "c34be567c747cddbb6ae7b8d8f952036d2d39518",
+   "source": "tts",
+   "text": "Vamos começar! Toque no botão grande.",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "home.rest": {
+   "hash": "f772e09c0291d9c6af1d11d96bd9032e540b3ed6",
+   "source": "tts",
+   "text": "Shhh… O Começar está dormindo. Vamos brincar mais tarde!",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "home.start": {
+   "hash": "f59673c568dd5e067103b9edf9652209014d4a66",
+   "source": "tts",
+   "text": "Começar!",
    "voice": "kokoro-82m/pf_dora"
   },
   "invite": {
@@ -844,6 +1118,12 @@
    "text": "três triângulos amarelos",
    "voice": "kokoro-82m/pf_dora"
   },
+  "picker.who": {
+   "hash": "32831e099e54911e30e3d661a7757b9e9e1adade",
+   "source": "tts",
+   "text": "Quem vai brincar?",
+   "voice": "kokoro-82m/pf_dora"
+  },
   "reprompt": {
    "hash": "95ecad2a237e69c8e888a7735e46154dca9adb22",
    "source": "tts",
@@ -866,6 +1146,38 @@
    "hash": "a6e99968a934c2c76b921ceb0063cbba87b62cde",
    "source": "tts",
    "text": "triângulo",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "welcome.intro": {
+   "hash": "412cea2a1ae51648ea664ff892664a23b8a4942e",
+   "source": "tts",
+   "text": "Bem-vindo ao Liora!",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "welcome.offline": {
+   "hash": "d4792f08ab811154a4aac2b8060d96ddfec733b1",
+   "source": "tts",
+   "text": "Primeiro, vamos conectar à internet. Peça ajuda a um adulto!",
+   "voice": "kokoro-82m/pf_dora"
+  },
+  "welcome.say.en": {
+   "copyOf": "en",
+   "hash": "e52e5e6cd50ef4de30d8a4fafbbfab41180cc200",
+   "source": "tts",
+   "text": "Welcome!",
+   "voice": "kokoro-82m/af_heart"
+  },
+  "welcome.say.ja": {
+   "copyOf": "ja",
+   "hash": "4cd7d1ebd7d03519d814562651a2e68fc6daecd0",
+   "source": "tts",
+   "text": "ようこそ！",
+   "voice": "kokoro-82m/jf_alpha"
+  },
+  "welcome.say.ptBR": {
+   "hash": "92150103b52c15677c5c3f7d1adb0243527c129f",
+   "source": "tts",
+   "text": "Bem-vindo!",
    "voice": "kokoro-82m/pf_dora"
   }
  }

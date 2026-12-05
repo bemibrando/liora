@@ -106,6 +106,25 @@ def make_jingle(out_path):
         encode(wav, out_path, trim=False)
 
 
+def make_sleepy(out_path):
+    """A soft, slow falling two-note hum (no words) for a resting Start."""
+    rate = 44100
+    notes = [(392.0, 0.0, 0.7), (329.63, 0.45, 0.9)]
+    samples = [0.0] * int(rate * 1.5)
+    for f, at, dur in notes:
+        start, length = int(at * rate), int(dur * rate)
+        for t in range(length):
+            if start + t >= len(samples):
+                break
+            env = math.sin(math.pi * t / length) ** 2
+            x = 2 * math.pi * f * t / rate
+            samples[start + t] += 0.18 * env * (math.sin(x) + 0.15 * math.sin(2 * x))
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = os.path.join(tmp, "sleepy.wav")
+        write_wav(wav, samples, rate)
+        encode(wav, out_path, trim=False)
+
+
 def main():
     with open(PHRASES, encoding="utf-8") as f:
         phrases = json.load(f)
@@ -118,6 +137,10 @@ def main():
     if not os.path.exists(jingle):
         make_jingle(jingle)
         print("made", os.path.relpath(jingle, ROOT))
+    sleepy = os.path.join(AUDIO, "sfx", "sleepy.m4a")
+    if not os.path.exists(sleepy):
+        make_sleepy(sleepy)
+        print("made", os.path.relpath(sleepy, ROOT))
 
     fix_espeak_path()
     from kokoro import KPipeline
@@ -128,13 +151,18 @@ def main():
     made = 0
     for p in phrases:
         lang, key, text = p["lang"], p["key"], p["text"]
+        # A line said in another language than its folder (welcome.say.*),
+        # copied unchanged into the other folders.
+        voice_lang, copy_to = p.get("voiceLang", lang), p.get("copyTo", [])
         entry = manifest.setdefault(lang, {}).get(key)
         out = os.path.join(AUDIO, lang, key + ".m4a")
+        copies = [os.path.join(AUDIO, c, key + ".m4a") for c in copy_to]
         if entry and entry.get("source") == "recorded":
             continue
-        if entry and entry.get("hash") == text_hash(text) and os.path.exists(out):
+        if entry and entry.get("hash") == text_hash(text) and os.path.exists(out) \
+                and all(os.path.exists(c) for c in copies):
             continue
-        code, voice = VOICES[lang]
+        code, voice = VOICES[voice_lang]
         if code not in pipelines:
             pipelines[code] = KPipeline(lang_code=code, repo_id="hexgrad/Kokoro-82M")
         chunks = [a for _, _, a in pipelines[code](text, voice=voice, speed=SPEED)]
@@ -145,8 +173,14 @@ def main():
             wav = os.path.join(tmp, key + ".wav")
             sf.write(wav, audio, SAMPLE_RATE)
             encode(wav, out)
-        manifest[lang][key] = {"text": text, "hash": text_hash(text), "source": "tts",
-                               "voice": "kokoro-82m/" + voice}
+        record = {"text": text, "hash": text_hash(text), "source": "tts",
+                  "voice": "kokoro-82m/" + voice}
+        manifest[lang][key] = record
+        for c, path in zip(copy_to, copies):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(out, "rb") as src, open(path, "wb") as dst:
+                dst.write(src.read())
+            manifest.setdefault(c, {})[key] = dict(record, copyOf=lang)
         made += 1
         print(f"{lang} {key}: {text}")
 
